@@ -1,0 +1,57 @@
+---
+title: Contributing
+description: How to contribute to the Xbox Live REST API OpenAPI spec.
+---
+
+# Contributing
+
+Contributions are welcome! The spec is generated from the official Microsoft HTML documentation. If you find errors, missing endpoints, or incorrect schemas, here's how to help.
+
+## How It Works
+
+The generator script `generate_openapi.py`:
+
+1. Parses HTML files from `XboxLiveAPIs/REST/` (Windows-1252 encoded)
+2. Extracts endpoints, parameters, schemas, and descriptions
+3. Converts `xuid({xuid})` path notation to OpenAPI `xuid/{xuid}` format
+4. Builds the complete `xbox-live-openapi.yaml` specification
+
+## Making Changes
+
+### Fixing a Schema
+
+Edit the JSON schema parsing in `generate_openapi.py`:
+
+- `parse_json_schema()` — schema property extraction
+- `resolve_type()` — type mapping from HTML type strings
+
+### Adding/Updating Endpoints
+
+Endpoint parsing is handled by:
+
+- `extract_description()` — human-readable endpoint descriptions
+- `extract_domain()` — server domain extraction
+- `extract_uri_params()` / `extract_query_params()` — parameter extraction
+- `path_to_operation_id()` — operation ID generation
+
+### Improving Tag Grouping
+
+Tag assignments are in:
+
+- `DOMAIN_TAGS` — maps server domains to tag names
+- `PATH_PREFIX_TAGS` — fallback path-to-tag mapping for endpoints without domain info
+
+## Regenerating
+
+```bash
+python generate_openapi.py
+```
+
+This will regenerate `xbox-live-openapi.yaml` and print endpoint/path/schema counts.
+
+## Updating the Go Client
+
+```bash
+oapi-codegen -generate types,client -package xboxlive xbox-live-openapi.yaml > client/client_gen.go
+cd client && go test ./...
+```

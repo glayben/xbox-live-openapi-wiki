@@ -1,0 +1,130 @@
+---
+title: Privacy
+description: Mute/avoid lists and permission validation for user interactions.
+---
+
+# 🔒 Privacy
+
+Mute/avoid lists and permission validation for user interactions.
+
+**Total:** 4 endpoints
+
+## GET `/users/{ownerid}/people/avoid`
+
+**Users Owner Id People Avoid**
+
+**OperationId:** `getUsersOwnerIdPeopleAvoid`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. 
+			   The possible values arexuid(&#123;xuid&#125;). Must be the authenticated user.
+			   Example value:xuid(2603643534573581).
+			   Maximum size: none. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value:Xauth=&lt;authtoken&gt;. Maximum size: none. |
+| `Accept` | header | string | True | Content-Types that are acceptable. Example value:application/json. Maximum size: none. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 403 | Forbidden |
+| 404 | Not Found |
+
+## GET `/users/{ownerid}/people/mute`
+
+**Users Owner Id People Mute**
+
+**OperationId:** `getUsersOwnerIdPeopleMute`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. 
+			   The possible values are "me",xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). 
+			   Must be the authenticated user.
+			   Example values:xuid(2603643534573581),gt(SomeGamertag).
+			   Maximum size: none. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value:Xauth=&lt;authtoken&gt;. Maximum size: none. |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, the claims in the authorization token, and so on. 
+				 Example values:1,vnext. Maximum size: none. |
+| `Accept` | header | string | True | Content-Types that are acceptable. Example value:application/json. Maximum size: none. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 403 | Forbidden |
+| 404 | Not Found |
+
+## GET `/users/{requestorid}/permission/validate`
+
+**Users Requestor Id Permission Validate**
+
+**OperationId:** `getUsersRequestorIdPermissionValidate`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `requestorid` | path | string | True | Required. Identifier of the user performing the action. 
+			   The possible values arexuid(&#123;xuid&#125;)andme. 
+			   This must be a logged-in user.
+			   Example value:xuid(0987654321). |
+| `setting` | query | string | True | The PermissionId value to check against. Example value: "CommunicateUsingText". |
+| `target` | query | string | True | Identifier of the user on whom the action is to be performed. 
+			   The possible values arexuid(&#123;xuid&#125;). 
+               Example values:xuid(0987654321) |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:XBL3.0 x=&lt;userhash&gt;;&lt;token&gt; |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc.
+				 Example value: 1. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | The request is invalid. |
+| 404 | The user specified in the URI does not exist. |
+
+## POST `/users/{requestorid}/permission/validate`
+
+**Users Requestor Id Permission Validate**
+
+**OperationId:** `postUsersRequestorIdPermissionValidate`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `requestorid` | path | string | True | Required. Identifier of the user performing the action. 
+			   The possible values arexuid(&#123;xuid&#125;)andme. 
+			   This must be a logged-in user.
+			   Example value:xuid(0987654321). |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:XBL3.0 x=&lt;userhash&gt;;&lt;token&gt; |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, 
+				 the claims in the auth token, etc.
+				 Example value: 1. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_PermissionCheckBatchRequest`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | The request is invalid. |
+| 404 | The user specified in the URI does not exist. |

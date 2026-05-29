@@ -1,0 +1,107 @@
+---
+title: Messaging
+description: Inbox and outbox messaging between users.
+---
+
+# 💬 Messaging
+
+Inbox and outbox messaging between users.
+
+**Total:** 4 endpoints
+
+## GET `/users/xuid/{xuid}/inbox`
+
+**Users Xuid Inbox**
+
+**OperationId:** `getUsersXuidInbox`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | The Xbox User ID (XUID) of the player who is making the request. |
+| `maxItems` | query | integer | True | 100 |
+| `continuationToken` | query | string | True |  |
+| `skipItems` | query | integer | True | 100 |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | The request was successful. |
+| 400 | Service could not understand malformed request. Typically an invalid parameter. |
+| 403 | The request is not allowed for the user or service. |
+| 404 | A valid XUID is missing in the URI. |
+| 409 | The underlying collection changed based on the continuation token that was passed. |
+| 416 | The number of items to skip is larger than the number of available items. |
+| 500 | General server-side error. |
+
+## GET `/users/xuid/{xuid}/inbox/{messageid}`
+
+**Users Xuid Inbox Message Id**
+
+**OperationId:** `getUsersXuidInboxMessageId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | The Xbox User ID (XUID) of the player who is making the request. |
+| `messageid` | path | string | True | ID of the message being retrieved or deleted. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success. |
+| 400 | The XUID cannot be converted properly. |
+| 403 | The XUID cannot be converted or a valid XUID claim cannot be found. |
+| 404 | A valid XUID is missing, or the message ID cannot be found or is parsed incorrectly. |
+| 500 | General server-side error, or the message type is not valid for GET. |
+
+## DELETE `/users/xuid/{xuid}/inbox/{messageid}`
+
+**Users Xuid Inbox Message Id**
+
+**OperationId:** `deleteUsersXuidInboxMessageId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | The Xbox User ID (XUID) of the player who is making the request. |
+| `messageid` | path | string | True | ID of the message being retrieved or deleted. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success. |
+| 403 | The XUID cannot be converted or a valid XUID claim cannot be found. |
+| 404 | Message ID in the URI cannot be parsed or an XUID is missing in the URI. |
+| 500 | General server-side error. |
+
+## POST `/users/xuid/{xuid}/outbox`
+
+**Users Xuid Outbox**
+
+**OperationId:** `postUsersXuidOutbox`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | The Xbox User ID (XUID) of the player who is making the request. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success. |
+| 400 | List of recipients is empty or exceeds maximum length; or both gamertag and XUID were specified; or messageText is too long. |
+| 403 | XUID cannot be converted. |
+| 404 | Gamertag is invalid or user cannot be found. |
+| 409 | User has reached daily limit imposed by the system. |
+| 500 | General server-side error. |
+
+**Description:** **Domain:** `msg.xboxlive.com`

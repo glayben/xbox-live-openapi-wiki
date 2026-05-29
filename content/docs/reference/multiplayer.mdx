@@ -1,0 +1,603 @@
+---
+title: Multiplayer
+description: Session management, matchmaking hoppers, QoS servers, and multiplayer state.
+---
+
+# 👥 Multiplayer
+
+Session management, matchmaking hoppers, QoS servers, and multiplayer state.
+
+**Total:** 25 endpoints
+
+## POST `/handles`
+
+**Handles**
+
+**OperationId:** `postHandles`
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/handles/query`
+
+**Handles Query**
+
+**OperationId:** `postHandlesQuery`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
+            are to be retrieved. |
+| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+            the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
+            not joined to become an active player. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
+            Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
+            If this parameter is set to "open", the query should include only open sessions. If it
+            is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+            specifies that only sessions with a major session version of 2 or less should be
+            included. The version number must be less than or equal to the request's contract version
+            mod 100. |
+| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+            0 and 100. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/handles/{handle-id}`
+
+**Handles Handle Id**
+
+**OperationId:** `getHandlesHandleId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `handle-id` | path | string | True | The handle-id parameter |
+| `handleId` | query | string | True | The unique ID of the handle for the session. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## PUT `/handles/{handle-id}/session`
+
+**Handles Handle Id Session**
+
+**OperationId:** `putHandlesHandleIdSession`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `handle-id` | path | string | True | The handle-id parameter |
+| `handleId` | query | string | True | The unique ID of the handle for the session. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## DELETE `/handles/{handleid}`
+
+**Handles Handle Id**
+
+**OperationId:** `deleteHandlesHandleId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `handleid` | path | string | True | The unique ID of the handle for the session. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## GET `/handles/{handleid}/session`
+
+**Handles Handle Id Session**
+
+**OperationId:** `getHandlesHandleIdSession`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `handleid` | path | string | True | The unique ID of the handle for the session. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/qosservers`
+
+**Qosservers**
+
+**OperationId:** `getQosservers`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `Content-Type` | header | string | True | Type of data being submitted. |
+| `Host` | header | string | True |  |
+| `Content-Length` | header | string | True | Length of the request object. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/serviceconfigs/{scid}/batch`
+
+**Serviceconfigs Scid Batch**
+
+**OperationId:** `postServiceconfigsScidBatch`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
+            are to be retrieved. |
+| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+            the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
+            not joined to become an active player. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
+            Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
+            If this parameter is set to "open", the query should include only open sessions. If it
+            is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+            specifies that only sessions with a major session version of 2 or less should be
+            included. The version number must be less than or equal to the request's contract version
+            mod 100. |
+| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+            0 and 100. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/serviceconfigs/{scid}/hoppers/{hoppername}`
+
+**Serviceconfigs Scid Hoppers Hopper Name**
+
+**OperationId:** `postServiceconfigsScidHoppersHopperName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | The service configuration identifier (SCID) for the session. |
+| `hoppername` | path | string | True | The name of the hopper. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## DELETE `/serviceconfigs/{scid}/hoppers/{hoppername}/tickets/{ticketid}`
+
+**Serviceconfigs Scid Hoppers Hopper Name Tickets Ticket Id**
+
+**OperationId:** `deleteServiceconfigsScidHoppersHopperNameTicketsTicketId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `hoppername` | path | string | True | The hoppername parameter |
+| `scid` | path | string | True | The service configuration identifier (SCID) for the session. |
+| `name` | query | string | True | The name of the hopper. |
+| `ticketid` | path | string | True | The ticket ID. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## GET `/serviceconfigs/{scid}/hoppers/{name}/stats`
+
+**Serviceconfigs Scid Hoppers Name Stats**
+
+**OperationId:** `getServiceconfigsScidHoppersNameStats`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | The service configuration identifier (SCID) for the session. |
+| `name` | path | string | True | The name of the hopper. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/serviceconfigs/{scid}/sessions`
+
+**Serviceconfigs Scid Sessions**
+
+**OperationId:** `getServiceconfigsScidSessions`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session ID. |
+| `keyword` | query | string | True | A keyword used to filter results to just sessions identified with that string. |
+| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active 
+               in the sessions. |
+| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have
+               not accepted. This parameter can only be set to true. This setting requires 
+               the caller to have server-level access to the session, or the caller's XUID claim
+               to match the Xbox user ID filter. |
+| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have
+               accepted but are not actively playing. This parameter can only be set to true. |
+| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can
+               only be set to true. It is valid only when querying your own sessions, or when querying
+               server-to-server. Setting this parameter to true requires the caller to have 
+               server-level access to the session, or the caller's XUID claim to match the 
+               Xbox user ID filter. |
+| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results.
+               Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
+| `version` | query | string | True | A positive integer indicating the major session version or lower of the
+               sessions to include. The value must be less than or equal to the request's
+               contract version modulo 100. |
+| `take` | query | string | True | A positive integer indicating the maximum number of sessions to retrieve. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/serviceconfigs/{scid}/sessiontemplates`
+
+**Serviceconfigs Scid Session Templates**
+
+**OperationId:** `getServiceconfigsScidSessionTemplates`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifer (SCID). Part 1 of the session ID. |
+| `sessionTemplateName` | query | string | True | Name of the current instance of the session template. Part 2 of the session ID. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}`
+
+**Serviceconfigs Scid Session Templates Session Template Name**
+
+**OperationId:** `getServiceconfigsScidSessionTemplatesSessionTemplateName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifer (SCID). Part 1 of the session ID. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session ID. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/batch`
+
+**Serviceconfigs Scid Session Templates Session Template Name Batch**
+
+**OperationId:** `postServiceconfigsScidSessionTemplatesSessionTemplateNameBatch`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
+            are to be retrieved. |
+| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+            the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
+            not joined to become an active player. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
+            Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
+            your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
+            If this parameter is set to "open", the query should include only open sessions. If it
+            is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+            specifies that only sessions with a major session version of 2 or less should be
+            included. The version number must be less than or equal to the request's contract version
+            mod 100. |
+| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+            0 and 100. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions**
+
+**OperationId:** `getServiceconfigsScidSessionTemplatesSessionTemplateNameSessions`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `sessiontemplatename` | path | string | True | The sessiontemplatename parameter |
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session ID. |
+| `keyword` | query | string | True | A keyword used to filter results to just sessions identified with that string. |
+| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active
+            in the sessions. |
+| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have
+            not accepted. This parameter can only be set to true. This setting requires
+            the caller to have server-level access to the session, or the caller's XUID claim
+            to match the Xbox user ID filter. |
+| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have
+            accepted but are not actively playing. This parameter can only be set to true. |
+| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can
+            only be set to true. It is valid only when querying your own sessions, or when querying
+            server-to-server. Setting this parameter to true requires the caller to have
+            server-level access to the session, or the caller's XUID claim to match the
+            Xbox user ID filter. |
+| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results.
+            Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
+| `version` | query | string | True | A positive integer indicating the major session version or lower of the
+            sessions to include. The value must be less than or equal to the request's
+            contract version modulo 100. |
+| `take` | query | string | True | A positive integer indicating the maximum number of sessions to retrieve. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name**
+
+**OperationId:** `getServiceconfigsScidSessionTemplatesSessionTemplateNameSessionsSessionName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `sessionname` | path | string | True | Name of the session. Part 3 of the session identifier. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## PUT `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name**
+
+**OperationId:** `putServiceconfigsScidSessionTemplatesSessionTemplateNameSessionsSessionName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `sessionname` | path | string | True | Name of the session. Part 3 of the session identifier. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/me`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name Members Me**
+
+**OperationId:** `deleteServiceconfigsScidSessionTemplatesSessionTemplateNameSessionsSessionNameMembersMe`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `sessionname` | path | string | True | Name of the session. Part 3 of the session identifier. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/{index}`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name Members Index**
+
+**OperationId:** `deleteServiceconfigsScidSessionTemplatesSessionTemplateNameSessionsSessionNameMembersIndex`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `index` | path | string | True | The index parameter |
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `sessionname` | path | string | True | Name of the session. Part 3 of the session identifier. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_MultiplayerSessionRequest`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/servers/{server-name}`
+
+**Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name Servers Server Name**
+
+**OperationId:** `deleteServiceconfigsScidSessionTemplatesSessionTemplateNameSessionsSessionNameServersServerName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `server-name` | path | string | True | The server-name parameter |
+| `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
+| `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
+| `sessionname` | path | string | True | Name of the session. Part 3 of the session identifier. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_MultiplayerSessionRequest`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | Success |
+
+## POST `/titles/{titleid}/clusters`
+
+**Titles Title Id Clusters**
+
+**OperationId:** `postTitlesTitleIdClusters`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `titleid` | path | string | True |  |
+| `User-Agent` | header | string | True | Information about the user agent making the request. |
+| `Content-Type` | header | string | True | Type of data being submitted. |
+| `Host` | header | string | True |  |
+| `Content-Length` | header | string | True | Length of the request object. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | Authentication token. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/titles/{titleid}/sessionhosts`
+
+**Titles Title Id Session Hosts**
+
+**OperationId:** `postTitlesTitleIdSessionHosts`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `titleid` | path | string | True |  |
+| `Content-Type` | header | string | True | Type of data being submitted. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/titles/{titleid}/sessions/{sessionid}/allocationStatus`
+
+**Titles Title Id Sessions Session Id Allocation Status**
+
+**OperationId:** `getTitlesTitleIdSessionsSessionIdAllocationStatus`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `sessionid` | path | string | True | The sessionid parameter |
+| `titleid` | path | string | True | The titleid parameter |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## POST `/titles/{titleid}/variants`
+
+**Titles Title Id Variants**
+
+**OperationId:** `postTitlesTitleIdVariants`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `titleid` | path | string | True |  |
+| `Content-Type` | header | string | True | Type of data being submitted. |
+| `Host` | header | string | True |  |
+| `Content-Length` | header | string | True | Length of the request object. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | Authentication token. |
+| `X-XblCorrelationId` | header | string | False | The mime type of the body of the request. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |

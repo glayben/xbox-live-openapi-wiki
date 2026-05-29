@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "---Reference---",
+    "index",
+    "achievements",
+    "entitlements",
+    "game-clips",
+    "inventory",
+    "leaderboards",
+    "lists",
+    "messaging",
+    "multiplayer",
+    "presence",
+    "privacy",
+    "profile",
+    "reputation",
+    "social",
+    "storage",
+    "user-stats",
+    "system"
+  ]
+}

@@ -1,0 +1,68 @@
+---
+title: Profile
+description: User profile settings, gamerpic, and privacy settings.
+---
+
+# 👤 Profile
+
+User profile settings, gamerpic, and privacy settings.
+
+**Total:** 3 endpoints
+
+## POST `/users/batch/profile/settings`
+
+**Users Batch Profile Settings**
+
+**OperationId:** `postUsersBatchProfileSettings`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `x-xbl-contract-version` | header | integer | True | The contract version must be set to 2, to distinguish this call from the Xbox 360 API. |
+| `content-type` | header | string | True | Value =application/json |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## PUT `/users/me/gamerpic`
+
+**Users Me Gamerpic**
+
+**OperationId:** `putUsersMeGamerpic`
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 201 | Created. |
+| 403 | Forbidden |
+| 500 | Error |
+
+## GET `/users/{userid}/profile/settings/people/{userlist}`
+
+**Users User Id Profile Settings People User List**
+
+**OperationId:** `getUsersUserIdProfileSettingsPeopleUserList`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `userid` | path | string | True | Can be either 'xuid(12345)', 'gt(myGamertag)', or 'me'. |
+| `userlist` | path | string | True | A named list of people to get settings for. Currently, People is the only list supported. |
+| `settings` | query | string | True | A comma-delimited list of setting names. |
+| `x-xbl-contract-version` | header | integer | True | Value = 2 |
+| `content-type` | header | string | True | Value =application/json |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+**Description:** **Domain:** `profile.xboxlive.com`

@@ -1,0 +1,108 @@
+---
+title: Achievements
+description: Achievement management endpoints for retrieving player achievements and title history.
+---
+
+# 🏆 Achievements
+
+Achievement management endpoints for retrieving player achievements and title history.
+
+**Total:** 3 endpoints
+
+## GET `/users/xuid/{xuid}/achievements`
+
+**Users Xuid Achievements**
+
+**OperationId:** `getUsersXuidAchievements`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | Xbox User ID (XUID) of the user whose (resource) is being accessed. Must match the XUID of the authenticated user. |
+| `skipItems` | query | string | False | 32-bit signed integer |
+| `continuationToken` | query | string | False | string |
+| `maxItems` | query | string | False | 32-bit signed integer |
+| `titleId` | query | string | False | string |
+| `unlockedOnly` | query | string | False | Boolean value |
+| `possibleOnly` | query | string | False | Boolean value |
+| `types` | query | string | False | string |
+| `orderBy` | query | string | False | string |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc.
+				 Default value: 1. |
+| `x-xbl-contract-version` | header | integer | False | If present and set to 2, the V2 version of this API will be used. Otherwise, V1. |
+| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). 
+The Achievements service will work through the list until it finds matching localized strings. 
+If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. 
+If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/users/xuid/{xuid}/achievements/{scid}/{achievementid}`
+
+**Users Xuid Achievements Scid Achievement Id**
+
+**OperationId:** `getUsersXuidAchievementsScidAchievementId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | Xbox User ID (XUID) of the user whose resource is being accessed. Must match the XUID of the authenticated user. |
+| `scid` | path | string | True | Unique identifier of the service configuration whose achievement is being accessed. |
+| `achievementid` | path | integer | True | Unique (within the specified SCID) identifier of the achievement that is being accessed. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, 
+				 the claims in the auth token, and so on. Default value: 1. |
+| `x-xbl-contract-version` | header | string | False | Defaults to V1. |
+| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). 
+The Achievements service will work through the list until it finds matching localized strings. 
+If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. 
+If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 301 | Moved Permanently |
+| 307 | Temporary Redirect |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 406 | Not Acceptable |
+| 408 | Request Timeout |
+| 410 | Gone |
+
+## GET `/users/xuid/{xuid}/history/titles`
+
+**Users Xuid History Titles**
+
+**OperationId:** `getUsersXuidHistoryTitles`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | Xbox User ID (XUID) of the user whose title history is being accessed. |
+| `skipItems` | query | string | False | 32-bit signed integer |
+| `continuationToken` | query | string | False | string |
+| `maxItems` | query | string | False | 32-bit signed integer |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. |
+| `x-xbl-contract-version` | header | integer | False | If present and set to 2, the V2 version of this API will be used. Otherwise, V1. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+**Description:** **Domain:** `achievements.xboxlive.com`

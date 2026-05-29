@@ -1,0 +1,291 @@
+---
+title: Entitlements
+description: Media marketplace and catalog endpoints for browsing, searching, and retrieving metadata.
+---
+
+# 🛒 Entitlements
+
+Media marketplace and catalog endpoints for browsing, searching, and retrieving metadata.
+
+**Total:** 14 endpoints
+
+## GET `/media/{marketplaceid}/browse`
+
+**Media Marketplace Id Browse**
+
+**OperationId:** `getMediaMarketplaceIdBrowse`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/contentRating`
+
+**Media Marketplace Id Content Rating**
+
+**OperationId:** `getMediaMarketplaceIdContentRating`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `filterExplicit` | query | boolean | False | Optional. Filters explicit music. |
+| `filterFamilyOnlyApps` | query | boolean | False | Optional. Filter apps not marked as family friendly. |
+| `filterUnrated` | query | boolean | False | Optional. Determines whether content that is unrated should be included in the response or not. |
+| `maxGameRating` | query | integer | False | Optional. Filters games. |
+| `maxMovieRating` | query | integer | False | Optional. Filters movies above a specific level. |
+| `maxTVRating` | query | integer | False | Optional. Filters TV. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/crossMediaGroupSearch`
+
+**Media Marketplace Id Cross Media Group Search**
+
+**OperationId:** `getMediaMarketplaceIdCrossMediaGroupSearch`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `continuationToken` | query | string | False | Optional. See the ContinuationToken parameter. |
+| `q` | query | string | True | Required. Query term used in search. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/details`
+
+**Media Marketplace Id Details**
+
+**OperationId:** `getMediaMarketplaceIdDetails`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `ids` | query | string | True | Required. All of the IDs (up to 10) for which details will be returned. Note that any ID that contains characters illegal to put in a URL
+                 (the ProviderContentId type IDs are normally full URLs themselves and thus contain illegal characters)MUSTbe URL-encoded to be properly sent to Entertainment Discovery Services (EDS).Also note that this can only be a single value if the ID type is ProviderContentId. If more than one ProviderContentId is desired, multiple calls must be made to EDS. |
+| `IdType` | query | string | False | Optional. The type of the IDs which are passed in to the 'ids' parameter. Valid values are:Canonical(Bing/Marketplace)ZuneCatalogZuneMediaInstance(eg 132 kb WMA music file)AMGMediaNet(pre-MusiWave)XboxHexTitle(App playing on the console) |
+| `DesiredMediaItemTypes` | query | string | True | Required if MediaGroup is not passed. Both should not be passed.The media item typs of the IDs. All provided IDs must share the same type. If multiple types are desired,
+               pass in all possible types as described in the IdType above. This value defaults to "Unknown" if it is not present, which may not be valied for all ID types. |
+| `MediaGroup` | query | string | True | Required if DesiredMediaItemTypes is not passed. Both should not be passed. |
+| `ConditionSets` | query | string | False | Optional. Clients may requestAvailabilitypruning based on condition sets,
+which are key-value pairs specified through this query string.
+They are used to match on the condition sets of an availability. 
+The list of keys that can be used to match the condition sets is as follows.Platforms: Where the product is built and can be played.Subscriptions: List of supported subscriptions for this availability (Gold or Silver).EntitlementIds: Tracked after users buy the game. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/fields`
+
+**Media Marketplace Id Fields**
+
+**OperationId:** `getMediaMarketplaceIdFields`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `desired` | query | string | True | Required. The '.'-separated list of fields that should be returned in addition to the minimum set. Not all fields specified are guaranteed to be returned for each object (data may simply not exist for certain items), but no fields outside the minimum set that aren't specified here will be returned. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaGroups`
+
+**Media Marketplace Id Metadata Media Groups**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaGroups`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaGroups/{mediagroup}/mediaItemTypes`
+
+**Media Marketplace Id Metadata Media Groups Media Item Types**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaGroupsMediaItemTypes`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `mediagroup` | path | string | True | Required. One of the values fromGET (/media/&#123;marketplaceId&#125;/metadata/mediaGroups). |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes`
+
+**Media Marketplace Id Metadata Media Item Types**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypes`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/fields`
+
+**Media Marketplace Id Metadata Media Item Types Fields**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypesFields`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `mediaitemtype` | path | string | True | Required. One of the values fromGET (/media/&#123;marketplaceId&#125;/metadata/mediaGroups/&#123;mediagroup&#125;/mediaItemTypes). |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners`
+
+**Media Marketplace Id Metadata Media Item Types Queryrefiners**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypesQueryrefiners`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `mediaitemtype` | path | string | True | Required. One of the values fromGET (/media/&#123;marketplaceId&#125;/metadata/mediaGroups/&#123;mediagroup&#125;/mediaItemTypes). |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners/{queryrefinername}`
+
+**Media Marketplace Id Metadata Media Item Types Queryrefiners Query Refiner Name**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypesQueryrefinersQueryRefinerName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `mediaitemtype` | path | string | True | Required. One of the values fromGET (/media/&#123;marketplaceId&#125;/metadata/mediaGroups/&#123;mediagroup&#125;/mediaItemTypes). |
+| `queryrefinername` | path | string | True | Required. Name of the query refiner for which values are needed, such as "Genre" or "Decade". See QueryRefiners. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners/{queryrefiner}/subQueryRefinerValues`
+
+**Media Marketplace Id Metadata Media Item Types Queryrefiners Sub Query Refiner Values**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypesQueryrefinersSubQueryRefinerValues`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `mediaitemtype` | path | string | True | The mediaitemtype parameter |
+| `queryrefiner` | path | string | True | The queryrefiner parameter |
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/sortorders`
+
+**Media Marketplace Id Metadata Media Item Types Sort Orders**
+
+**OperationId:** `getMediaMarketplaceIdMetadataMediaItemTypesSortOrders`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+| `mediaitemtype` | path | string | True | Required. One of the values fromGET (/media/&#123;marketplaceId&#125;/metadata/mediaGroups/&#123;mediagroup&#125;/mediaItemTypes). |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+## GET `/media/{marketplaceid}/singleMediaGroupSearch`
+
+**Media Marketplace Id Single Media Group Search**
+
+**OperationId:** `getMediaMarketplaceIdSingleMediaGroupSearch`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`

@@ -1,0 +1,92 @@
+---
+title: Getting Started
+description: How to use the Xbox Live REST API OpenAPI spec and Go client.
+---
+
+# Getting Started
+
+## Using the OpenAPI Spec
+
+The specification file `xbox-live-openapi.yaml` is a standard OpenAPI 3.0.3 document. You can use it with any OpenAPI-compatible tool.
+
+### Import into API Clients
+
+**Postman / Insomnia:** Import the YAML file directly — all endpoints, parameters, and schemas will be loaded automatically.
+
+**Swagger Editor / Swagger UI:** Paste or load the spec to browse the API interactively.
+
+### Code Generation
+
+Generate a client in any language supported by your OpenAPI generator of choice:
+
+```bash
+# Using openapi-generator
+openapi-generator generate -i xbox-live-openapi.yaml -g python -o ./output
+
+# Using oapi-codegen (Go)
+oapi-codegen -generate types,client -package xboxlive xbox-live-openapi.yaml > client_gen.go
+```
+
+## Using the Go Client
+
+### Installation
+
+```bash
+go get github.com/glayben/xbox-live-openapi/client
+```
+
+### Basic Usage
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+  xboxlive "github.com/glayben/xbox-live-openapi/client"
+)
+
+func main() {
+  client, err := xboxlive.NewClient("https://profile.xboxlive.com")
+  if err != nil {
+    panic(err)
+  }
+
+  // Each service domain has its own base URL.
+  // Create separate clients for different services as needed.
+  _ = client
+}
+```
+
+### Available Client Constructors
+
+The spec covers **14 server domains**. Each generates a separate base URL client:
+
+| Service | Domain |
+|---------|--------|
+| Achievements | `achievements.xboxlive.com` |
+| User Stats | `userstats.xboxlive.com` |
+| Storage | `titlestorage.xboxlive.com` |
+| Multiplayer | `sessiondirectory.xboxlive.com` |
+| Entitlements | `eds.xboxlive.com` |
+| Game Clips | `gameclipsmetadata.xboxlive.com` |
+| Social | `social.xboxlive.com` |
+| Presence | `userpresence.xboxlive.com` |
+| Profile | `profile.xboxlive.com` |
+| Privacy | `privacy.xboxlive.com` |
+| Reputation | `reputation.xboxlive.com` |
+| Messaging | `msg.xboxlive.com` |
+| Lists | `eplists.xboxlive.com` |
+| Leaderboards | `leaderboards.xboxlive.com` |
+| Inventory | `inventory.xboxlive.com` |
+
+## Path Parameters
+
+Path parameters use the `{paramName}` syntax. For example:
+
+```
+GET /users/{xuid}/achievements
+GET /users/{xuid}/achievements/{scid}/{achievementId}
+```
+
+Note that `xuid` appears in many paths — this is the Xbox User ID.

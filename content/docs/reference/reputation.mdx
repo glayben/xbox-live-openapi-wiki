@@ -1,0 +1,149 @@
+---
+title: Reputation
+description: Player feedback submission and reputation reset.
+---
+
+# ⭐ Reputation
+
+Player feedback submission and reputation reset.
+
+**Total:** 5 endpoints
+
+## POST `/users/batchfeedback`
+
+**Users Batch Feedback**
+
+**OperationId:** `postUsersBatchFeedback`
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+## POST `/users/me/resetreputation`
+
+**Users Me Reset Reputation**
+
+**OperationId:** `postUsersMeResetReputation`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
+Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
+request will only be routed to that service after verifying the validity of the header, the claims in the auth 
+token, and so on. Default value: 101. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_ResetReputation`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+## POST `/users/xuid/{xuid}/deleteuserdata`
+
+**Users Xuid Delete Userdata**
+
+**OperationId:** `postUsersXuidDeleteUserdata`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer | True | Xbox User ID (XUID) of the user whose data is being deleted. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+## POST `/users/xuid/{xuid}/feedback`
+
+**Users Xuid Feedback**
+
+**OperationId:** `postUsersXuidFeedback`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | string | True | Xbox User ID (XUID) of the user being reported. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
+Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
+request will only be routed to that service after verifying the validity of the header, the claims in the auth 
+token, and so on. Default value: 101. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_Feedback`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 204 | No Content |
+| 401 | Unauthorized |
+| 404 | Not Found |
+| 406 | Not Acceptable |
+| 408 | Request Timeout |
+| 409 | Conflict |
+
+## POST `/users/xuid/{xuid}/resetreputation`
+
+**Users Xuid Reset Reputation**
+
+**OperationId:** `postUsersXuidResetReputation`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | string | True | The Xbox User ID (XUID) of the specified user. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
+Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
+request will only be routed to that service after verifying the validity of the header, the claims in the auth 
+token, and so on. Default value: 101. |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_ResetReputation`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+| 503 | Service Unavailable |
+
+**Description:** **Domain:** `reputation.xboxlive.com`

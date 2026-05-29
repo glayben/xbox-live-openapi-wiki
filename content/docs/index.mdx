@@ -1,0 +1,52 @@
+---
+title: Xbox Live REST API
+description: A community-driven OpenAPI specification and Go client for the Xbox Live REST API.
+---
+
+# Xbox Live REST API
+
+A community-driven project providing an **OpenAPI 3.0.3 specification** and a **generated Go client** for the Xbox Live REST API.
+
+> **Warning:** This project is based on the official Microsoft documentation and is provided on a best-effort basis. Xbox Live APIs may change without notice. Use responsibly.
+
+## Overview
+
+This project parses the official [Xbox Live REST API reference](https://learn.microsoft.com/en-us/gaming/xbox-live/rest/) HTML documentation and generates:
+
+- A complete **OpenAPI 3.0.3 specification** covering all 117 endpoints, 100 paths, and 65 schemas
+- A **Go client library** generated via `oapi-codegen` with full type definitions
+
+## Features
+
+- **117 endpoints** across **16 service categories**
+- **65 JSON schemas** with full property types and descriptions
+- **Multi-server support** — endpoints are grouped by their service domain (e.g. `userpresence.xboxlive.com`, `profile.xboxlive.com`, `social.xboxlive.com`)
+- **Generated Go client** — ready-to-use typed client with all request/response types
+- **Human-readable operation IDs** — short, semantic names like `getUserAchievements`, `postUsersBatchFeedback`
+
+## Service Categories
+
+| Tag | Endpoints | Description |
+|-----|-----------|-------------|
+| Achievements | 3 | Achievement management |
+| User Stats | 2 | User statistics |
+| Storage | 26 | Title storage (JSON, trusted/untrusted platforms) |
+| Multiplayer | 25 | Session management, matchmaking, QoS |
+| Entitlements | 14 | Media marketplace, metadata, search |
+| Game Clips | 8 | Game DVR clip management |
+| Social | 4 | People, friends, social graphs |
+| Presence | 9 | User presence, devices, broadcasting |
+| Profile | 3 | User profile, gamerpic, privacy settings |
+| Privacy | 4 | Mute/avoid lists, permission validation |
+| Reputation | 5 | Feedback, reputation reset |
+| Messaging | 4 | Inbox, outbox, messages |
+| Lists | 4 | PINS (user lists) |
+| Leaderboards | 2 | Global and social leaderboards |
+| System | 1 | String validation |
+| Inventory | 3 | User inventory, consumables |
+
+## Quick Links
+
+- [Getting Started](/getting-started) — how to use the spec and client
+- [API Reference](/reference) — full endpoint documentation
+- [Contributing](/contributing) — how to help improve the spec

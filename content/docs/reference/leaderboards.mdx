@@ -1,0 +1,102 @@
+---
+title: Leaderboards
+description: Global and social leaderboard queries with metadata.
+---
+
+# 📊 Leaderboards
+
+Global and social leaderboard queries with metadata.
+
+**Total:** 2 endpoints
+
+## GET `/scids/{scid}/leaderboards/{leaderboardname}`
+
+**Gets a predefined global leaderboard along with any metadata associated with the leaderboard values.**
+
+**OperationId:** `getScidsLeaderboardsLeaderboardName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Identifier of the service configuration which contains the resource being accessed. |
+| `leaderboardname` | path | string | True | Unique identifier of the predefined leaderboard resource being accessed. |
+| `include=valuemetadata` | query | string | True | Indicates that the response includes any value metadata associated with the leaderboard values. |
+| `maxItems` | query | integer | True | Maximum number of leaderboard records to return in a page of results. If not specified, a default number will be returned (10). The max value for maxItems is still undefined, but we want to avoid large data sets, so this value should probably target the largest set that a tuner UI could handle per call. |
+| `skipToRank` | query | integer | True | Return a page of results starting with the specified leaderboard rank. The rest of the results will be in sort order by rank. This query string can return a continuation token which can be fed back into a subsequent query to get "the next page" of results. |
+| `skipToUser` | query | string | True | Return a page of leaderboard results around the specified gamer xuid, regardless of that user's rank or score. The page will be ordered by percentile rank with the specified user in the last position of the page for predefined views, or in the middle for stat leaderboard views. There is no continuationToken provided for this type of query. |
+| `continuationToken` | query | string | True | If a previous call returned a continuationToken, then the caller can pass back that token "as is" in a query string to get the next page of results. |
+| `Authorization` | header | string | True |  |
+| `X-Xbl-Contract-Version` | header | string | True |  |
+| `X-RequestedServiceVersion` | header | string | True |  |
+| `Accept` | header | string | True |  |
+| `If-None-Match` | header | string | False |  |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 304 | Not Modified |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 406 | Not Acceptable |
+| 408 | Request Timeout |
+
+## GET `/users/xuid/{xuid}/scids/{scid}/stats/{statnamepeopleallfavorite}`
+
+**Users Xuid Scids Stats Stat Name People All Favorite**
+
+**OperationId:** `getUsersXuidScidsStatsStatNamePeopleAllFavorite`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `statnamepeopleallfavorite` | path | string | True | The statnamepeopleallfavorite parameter |
+| `xuid` | path | string | True | Identifier of the user. |
+| `scid` | path | string | True | Identifier of the service configuration that contains the resource being accessed. |
+| `statname` | query | string | True | Unique identifier of the user stat resource being accessed. |
+| `allfavorite` | query | string | True | Whether to rank the stat values (scores) 
+				   for all known contacts of the current user or only those contacts 
+                   designated as favorite people by that user. |
+| `maxItems` | query | integer | True | Maximum number of leaderboard records to return in a page of results. 
+			   If not specified, a default number will be returned (10). 
+			   The max value for maxItems is still undefined, but we want to avoid large data sets, 
+			   so this value should probably target the largest set that a 
+			   tuner UI could handle per call. |
+| `skipToRank` | query | integer | True | Return a page of results starting with the specified leaderboard rank. 
+			   The rest of the results will be in sort order by rank. 
+			   This query string can return a continuation token which can be fed back into 
+			   a subsequent query to get "the next page" of results. |
+| `skipToUser` | query | string | True | Return a page of leaderboard results around the specified gamer xuid, 
+			   regardless of that user’s rank or score. The page will be ordered by percentile rank 
+			   with the specified user in the last position of the page for predefined views, 
+			   or in the middle for stat leaderboard views. There is nocontinuationTokenprovided for this type of query. |
+| `continuationToken` | query | string | True | If a previous call returned acontinuationToken, 
+			   then the caller can pass back that token "as is" in a query string 
+			   to get the next page of results. |
+| `sort` | query | string | False | Specify whether to rank the list of players from low-to-high value order ("ascending") 
+                   or high-to-low value order ("descending"). This is an optional parameter; the default is descending order. |
+| `Authorization` | header | string | True |  |
+| `Content-Type` | header | string | True |  |
+| `X-RequestedServiceVersion` | header | string | True |  |
+| `Accept` | header | string | True |  |
+| `If-None-Match` | header | string | False |  |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 304 | Not Modified |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 406 | Not Acceptable |
+| 408 | Request Timeout |
+
+**Description:** **Domain:** `leaderboards.xboxlive.com`

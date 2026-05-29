@@ -1,0 +1,118 @@
+---
+title: Social
+description: Social graph — friends list, people queries, and social relationships.
+---
+
+# 🤝 Social
+
+Social graph — friends list, people queries, and social relationships.
+
+**Total:** 4 endpoints
+
+## GET `/users/{ownerid}/people`
+
+**Users Owner Id People**
+
+**OperationId:** `getUsersOwnerIdPeople`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. Must match the authenticated user. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). |
+| `view` | query | string | True | Return the people associated with a view. The default value is "all".NoteOnly the "All" value is supported if the calling user is different than the owning user.All- Returns all People on the user's People list. This is the default value.Favorite- Returns all People on the user's People list who have theFavoriteattribute.LegacyXboxLiveFriends- Returns all People on the user's People list who are also legacy Xbox LIVE friends. |
+| `startIndex` | query | integer | True | Return the items starting at the given index. |
+| `maxItems` | query | integer | True | Maximum number of people to return from the collection starting from the start index. The service may provide a default value ifmaxItemsis not present and may return fewer thanmaxItems(even if the last page of results has not yet been returned). |
+| `Authorization` | header | string | True |  |
+| `X-RequestedServiceVersion` | header | string | False |  |
+| `Accept` | header | string | False |  |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 403 | Forbidden |
+
+## POST `/users/{ownerid}/people/xuids`
+
+**Users Owner Id People Xuids**
+
+**OperationId:** `postUsersOwnerIdPeopleXuids`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. Must match the authenticated user. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). |
+| `Authorization` | header | string | True |  |
+| `Content-Length` | header | integer | True |  |
+| `Content-Type` | header | string | True |  |
+| `X-RequestedServiceVersion` | header | string | False |  |
+| `Accept` | header | string | False |  |
+
+### Request Body
+
+- **Media type:** `application/json`
+- **Schema:** [`JSON_XuidList`](#)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 204 | No Content |
+| 400 | Bad Request |
+| 403 | Forbidden |
+
+## GET `/users/{ownerid}/people/{targetid}`
+
+**Users Owner Id People Target Id**
+
+**OperationId:** `getUsersOwnerIdPeopleTargetId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. Must match the authenticated user. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). |
+| `targetid` | path | string | True | Identifier of the user whose data is being retrieved from the owner's People list, either an Xbox User ID (XUID) or a gamertag. Example values: xuid(2603643534573581), gt(SomeGamertag). |
+| `Authorization` | header | string | True |  |
+| `X-RequestedServiceVersion` | header | string | False |  |
+| `Accept` | header | string | False |  |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 403 | Forbidden |
+| 404 | Not Found |
+
+## GET `/users/{ownerid}/summary`
+
+**Users Owner Id Summary**
+
+**OperationId:** `getUsersOwnerIdSummary`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). 
+Example values:me,xuid(2603643534573581),gt(SomeGamertag) |
+| `Authorization` | header | string | True | Authorization data for . This is typically an encrypted XSTS token. Example value:XBL3.0 x=[hash];[token]. |
+| `x-xbl-contract-version` | header | string | False | Build name/number of the  service to which this request should be directed. 
+				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. 
+Example values: 1 |
+| `Accept` | header | string | False | Content-Types that are acceptable. All responses will beapplication/json. |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 400 | Bad Request |
+| 403 | Forbidden |

@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "---Getting Started---",
+    "index",
+    "getting-started",
+    "---Guides---",
+    "contributing",
+    "...(sdks)",
+    "---API Reference---",
+    "...reference"
+  ]
+}
