@@ -9,6 +9,8 @@ Operations for Privacy
 
 **Total:** 4 endpoints
 
+**Domain:** `privacy.xboxlive.com`
+
 ## GET `/users/{ownerid}/people/avoid`
 
 **Users Owner Id People Avoid**
@@ -34,6 +36,8 @@ Operations for Privacy
 | 400 | Bad Request |
 | 403 | Forbidden |
 | 404 | Not Found |
+
+**Description:** **Domain:** `privacy.xboxlive.com`
 
 ## GET `/users/{ownerid}/people/mute`
 
@@ -65,6 +69,8 @@ Operations for Privacy
 | 403 | Forbidden |
 | 404 | Not Found |
 
+**Description:** **Domain:** `privacy.xboxlive.com`
+
 ## GET `/users/{requestorid}/permission/validate`
 
 **Users Requestor Id Permission Validate**
@@ -95,6 +101,8 @@ Operations for Privacy
 | 200 | OK |
 | 400 | The request is invalid. |
 | 404 | The user specified in the URI does not exist. |
+
+**Description:** **Domain:** `privacy.xboxlive.com`
 
 ## POST `/users/{requestorid}/permission/validate`
 
@@ -129,3 +137,5 @@ Schema: [`JSON_PermissionCheckBatchRequest`](#json_permissioncheckbatchrequest)
 | 200 | OK |
 | 400 | The request is invalid. |
 | 404 | The user specified in the URI does not exist. |
+
+**Description:** **Domain:** `privacy.xboxlive.com`

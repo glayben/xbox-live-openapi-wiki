@@ -9,6 +9,8 @@ Operations for Game Clips
 
 **Total:** 8 endpoints
 
+**Domain:** `gameclipsmetadata.xboxlive.com`
+
 ## GET `/public/scids/{scid}/clips`
 
 **Public Scids Clips**
@@ -30,6 +32,8 @@ Operations for Game Clips
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## POST `/users/me/scids/{scid}/clips`
 
@@ -64,6 +68,8 @@ Schema: [`JSON_InitialUploadRequest`](#json_initialuploadrequest)
 | 403 | Forbidden |
 | 503 | Not Acceptable |
 
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+
 ## DELETE `/users/me/scids/{scid}/clips/{gameclipid}`
 
 **Users Me Scids Clips Game Clip Id**
@@ -93,6 +99,8 @@ Schema: [`JSON_InitialUploadRequest`](#json_initialuploadrequest)
 | 403 | Forbidden |
 | 404 | Not Found |
 | 503 | Not Acceptable |
+
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## POST `/users/me/scids/{scid}/clips/{gameclipid}`
 
@@ -126,6 +134,8 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+
 ## GET `/users/{ownerid}/clips`
 
 **Users Owner Id Clips**
@@ -150,6 +160,8 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## GET `/users/{ownerid}/scids/{scid}/clips/{gameclipid}`
 
@@ -188,6 +200,8 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 | 408 | Request Timeout |
 | 410 | Gone |
 
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+
 ## GET `/{uri}`
 
 **Uri**
@@ -221,6 +235,8 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 | 406 | Not Acceptable |
 | 408 | Request Timeout |
 | 410 | Gone |
+
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## PUT `/{uri}`
 
@@ -257,3 +273,5 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 | 406 | Not Acceptable |
 | 408 | Request Timeout |
 | 410 | Gone |
+
+**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`

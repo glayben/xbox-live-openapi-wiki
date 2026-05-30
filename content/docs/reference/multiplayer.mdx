@@ -9,7 +9,7 @@ Operations for Multiplayer
 
 **Total:** 25 endpoints
 
-**Domain:** `gameserverms.xboxlive.com`
+**Domain:** `gameserverds.xboxlive.com`
 
 ## POST `/handles`
 
@@ -22,6 +22,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/handles/query`
 
@@ -60,6 +62,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/handles/{handle-id}`
 
 **Handles Handle Id**
@@ -78,6 +82,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## PUT `/handles/{handle-id}/session`
 
@@ -98,6 +104,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 204 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## DELETE `/handles/{handleid}`
 
 **Handles Handle Id**
@@ -116,6 +124,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 204 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/handles/{handleid}/session`
 
 **Handles Handle Id Session**
@@ -133,6 +143,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/qosservers`
 
@@ -154,6 +166,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `gameserverds.xboxlive.com`
 
 ## POST `/serviceconfigs/{scid}/batch`
 
@@ -193,6 +207,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## POST `/serviceconfigs/{scid}/hoppers/{hoppername}`
 
 **Serviceconfigs Scid Hoppers Hopper Name**
@@ -211,6 +227,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `momatch.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/hoppers/{hoppername}/tickets/{ticketid}`
 
@@ -233,6 +251,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 204 | Success |
 
+**Description:** **Domain:** `momatch.xboxlive.com`
+
 ## GET `/serviceconfigs/{scid}/hoppers/{name}/stats`
 
 **Serviceconfigs Scid Hoppers Name Stats**
@@ -251,6 +271,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `momatch.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessions`
 
@@ -290,6 +312,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/serviceconfigs/{scid}/sessiontemplates`
 
 **Serviceconfigs Scid Session Templates**
@@ -309,6 +333,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}`
 
 **Serviceconfigs Scid Session Templates Session Template Name**
@@ -327,6 +353,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/batch`
 
@@ -367,6 +395,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions`
 
 **Serviceconfigs Scid Session Templates Session Template Name Sessions**
@@ -406,6 +436,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
 
 **Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name**
@@ -425,6 +457,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## PUT `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
 
@@ -446,6 +480,8 @@ Operations for Multiplayer
 |--------|-------------|
 | 204 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/me`
 
 **Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name Members Me**
@@ -465,6 +501,8 @@ Operations for Multiplayer
 | Status | Description |
 |--------|-------------|
 | 204 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/{index}`
 
@@ -493,6 +531,8 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 |--------|-------------|
 | 204 | Success |
 
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/servers/{server-name}`
 
 **Serviceconfigs Scid Session Templates Session Template Name Sessions Session Name Servers Server Name**
@@ -519,6 +559,8 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 | Status | Description |
 |--------|-------------|
 | 204 | Success |
+
+**Description:** **Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/titles/{titleid}/clusters`
 
@@ -586,6 +628,8 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `gameserverds.xboxlive.com`
+
 ## POST `/titles/{titleid}/variants`
 
 **Titles Title Id Variants**
@@ -609,3 +653,5 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `gameserverds.xboxlive.com`
