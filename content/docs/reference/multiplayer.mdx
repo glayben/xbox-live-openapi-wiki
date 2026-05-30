@@ -1,13 +1,15 @@
 ---
 title: Multiplayer
-description: Session management, matchmaking hoppers, QoS servers, and multiplayer state.
+description: Operations for Multiplayer
 ---
 
-# 👥 Multiplayer
+# :joystick: Multiplayer
 
-Session management, matchmaking hoppers, QoS servers, and multiplayer state.
+Operations for Multiplayer
 
 **Total:** 25 endpoints
+
+**Domain:** `gameserverms.xboxlive.com`
 
 ## POST `/handles`
 
@@ -33,7 +35,7 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 |------|----|------|----------|-------------|
 | `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
             are to be retrieved. |
-| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
             the user must be active in the session for it to be included. |
 | `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
             not joined to become an active player. This parameter is only used when querying
@@ -45,11 +47,11 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
             If this parameter is set to "open", the query should include only open sessions. If it
             is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
             specifies that only sessions with a major session version of 2 or less should be
             included. The version number must be less than or equal to the request's contract version
             mod 100. |
-| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
             0 and 100. |
 
 ### Responses
@@ -166,7 +168,7 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
 | `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
             are to be retrieved. |
-| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
             the user must be active in the session for it to be included. |
 | `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
             not joined to become an active player. This parameter is only used when querying
@@ -178,11 +180,11 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
             If this parameter is set to "open", the query should include only open sessions. If it
             is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
             specifies that only sessions with a major session version of 2 or less should be
             included. The version number must be less than or equal to the request's contract version
             mod 100. |
-| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
             0 and 100. |
 
 ### Responses
@@ -340,7 +342,7 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
 | `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
             are to be retrieved. |
-| `xuid` | query | integer | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
             the user must be active in the session for it to be included. |
 | `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
             not joined to become an active player. This parameter is only used when querying
@@ -352,11 +354,11 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
             If this parameter is set to "open", the query should include only open sessions. If it
             is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer | True | The maximum session version that should be included. For example, a value of 2
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
             specifies that only sessions with a major session version of 2 or less should be
             included. The version number must be less than or equal to the request's contract version
             mod 100. |
-| `take` | query | integer | True | The maximum number of sessions to retrieve. This number must be between
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
             0 and 100. |
 
 ### Responses
@@ -481,8 +483,9 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_MultiplayerSessionRequest`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 ### Responses
 
@@ -507,8 +510,9 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_MultiplayerSessionRequest`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 ### Responses
 
@@ -540,6 +544,8 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `gameserverms.xboxlive.com`
+
 ## POST `/titles/{titleid}/sessionhosts`
 
 **Titles Title Id Session Hosts**
@@ -558,6 +564,8 @@ Session management, matchmaking hoppers, QoS servers, and multiplayer state.
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `gameserverms.xboxlive.com`
 
 ## GET `/titles/{titleid}/sessions/{sessionid}/allocationStatus`
 

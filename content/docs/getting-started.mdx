@@ -32,7 +32,7 @@ oapi-codegen -generate types,client -package xboxlive xbox-live-openapi.yaml > c
 ### Installation
 
 ```bash
-go get github.com/glayben/xbox-live-openapi/client
+go get github.com/glayben/go-xbox-live
 ```
 
 ### Basic Usage
@@ -43,11 +43,11 @@ package main
 import (
   "context"
   "fmt"
-  xboxlive "github.com/glayben/xbox-live-openapi/client"
+  "github.com/glayben/go-xbox-live/xboxlive"
 )
 
 func main() {
-  client, err := xboxlive.NewClient("https://profile.xboxlive.com")
+  client, err := xboxlive.NewClientWithResponses("https://profile.xboxlive.com")
   if err != nil {
     panic(err)
   }
@@ -60,7 +60,7 @@ func main() {
 
 ### Available Client Constructors
 
-The spec covers **14 server domains**. Each generates a separate base URL client:
+The spec covers **14 service domains**:
 
 | Service | Domain |
 |---------|--------|
@@ -79,6 +79,7 @@ The spec covers **14 server domains**. Each generates a separate base URL client
 | Lists | `eplists.xboxlive.com` |
 | Leaderboards | `leaderboards.xboxlive.com` |
 | Inventory | `inventory.xboxlive.com` |
+| System | `client-strings.xboxlive.com` |
 
 ## Path Parameters
 

@@ -1,13 +1,15 @@
 ---
 title: Profile
-description: User profile settings, gamerpic, and privacy settings.
+description: Operations for Profile
 ---
 
-# 👤 Profile
+# :bust_in_silhouette: Profile
 
-User profile settings, gamerpic, and privacy settings.
+Operations for Profile
 
 **Total:** 3 endpoints
+
+**Domain:** `profile.xboxlive.com`
 
 ## POST `/users/batch/profile/settings`
 
@@ -19,7 +21,7 @@ User profile settings, gamerpic, and privacy settings.
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `x-xbl-contract-version` | header | integer | True | The contract version must be set to 2, to distinguish this call from the Xbox 360 API. |
+| `x-xbl-contract-version` | header | integer(int64) | True | The contract version must be set to 2, to distinguish this call from the Xbox 360 API. |
 | `content-type` | header | string | True | Value =application/json |
 
 ### Responses
@@ -27,6 +29,8 @@ User profile settings, gamerpic, and privacy settings.
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `profile.xboxlive.com`
 
 ## PUT `/users/me/gamerpic`
 
@@ -56,7 +60,7 @@ User profile settings, gamerpic, and privacy settings.
 | `userid` | path | string | True | Can be either 'xuid(12345)', 'gt(myGamertag)', or 'me'. |
 | `userlist` | path | string | True | A named list of people to get settings for. Currently, People is the only list supported. |
 | `settings` | query | string | True | A comma-delimited list of setting names. |
-| `x-xbl-contract-version` | header | integer | True | Value = 2 |
+| `x-xbl-contract-version` | header | integer(int32) | True | Value = 2 |
 | `content-type` | header | string | True | Value =application/json |
 
 ### Responses

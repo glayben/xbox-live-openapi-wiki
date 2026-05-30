@@ -1,13 +1,15 @@
 ---
 title: Leaderboards
-description: Global and social leaderboard queries with metadata.
+description: Operations for Leaderboards
 ---
 
-# 📊 Leaderboards
+# :bar_chart: Leaderboards
 
-Global and social leaderboard queries with metadata.
+Operations for Leaderboards
 
 **Total:** 2 endpoints
+
+**Domain:** `leaderboards.xboxlive.com`
 
 ## GET `/scids/{scid}/leaderboards/{leaderboardname}`
 
@@ -22,8 +24,8 @@ Global and social leaderboard queries with metadata.
 | `scid` | path | string | True | Identifier of the service configuration which contains the resource being accessed. |
 | `leaderboardname` | path | string | True | Unique identifier of the predefined leaderboard resource being accessed. |
 | `include=valuemetadata` | query | string | True | Indicates that the response includes any value metadata associated with the leaderboard values. |
-| `maxItems` | query | integer | True | Maximum number of leaderboard records to return in a page of results. If not specified, a default number will be returned (10). The max value for maxItems is still undefined, but we want to avoid large data sets, so this value should probably target the largest set that a tuner UI could handle per call. |
-| `skipToRank` | query | integer | True | Return a page of results starting with the specified leaderboard rank. The rest of the results will be in sort order by rank. This query string can return a continuation token which can be fed back into a subsequent query to get "the next page" of results. |
+| `maxItems` | query | integer(int64) | True | Maximum number of leaderboard records to return in a page of results. If not specified, a default number will be returned (10). The max value for maxItems is still undefined, but we want to avoid large data sets, so this value should probably target the largest set that a tuner UI could handle per call. |
+| `skipToRank` | query | integer(int64) | True | Return a page of results starting with the specified leaderboard rank. The rest of the results will be in sort order by rank. This query string can return a continuation token which can be fed back into a subsequent query to get "the next page" of results. |
 | `skipToUser` | query | string | True | Return a page of leaderboard results around the specified gamer xuid, regardless of that user's rank or score. The page will be ordered by percentile rank with the specified user in the last position of the page for predefined views, or in the middle for stat leaderboard views. There is no continuationToken provided for this type of query. |
 | `continuationToken` | query | string | True | If a previous call returned a continuationToken, then the caller can pass back that token "as is" in a query string to get the next page of results. |
 | `Authorization` | header | string | True |  |
@@ -45,6 +47,8 @@ Global and social leaderboard queries with metadata.
 | 406 | Not Acceptable |
 | 408 | Request Timeout |
 
+**Description:** **Domain:** `leaderboards.xboxlive.com`
+
 ## GET `/users/xuid/{xuid}/scids/{scid}/stats/{statnamepeopleallfavorite}`
 
 **Users Xuid Scids Stats Stat Name People All Favorite**
@@ -62,12 +66,12 @@ Global and social leaderboard queries with metadata.
 | `allfavorite` | query | string | True | Whether to rank the stat values (scores) 
 				   for all known contacts of the current user or only those contacts 
                    designated as favorite people by that user. |
-| `maxItems` | query | integer | True | Maximum number of leaderboard records to return in a page of results. 
+| `maxItems` | query | integer(int64) | True | Maximum number of leaderboard records to return in a page of results. 
 			   If not specified, a default number will be returned (10). 
 			   The max value for maxItems is still undefined, but we want to avoid large data sets, 
 			   so this value should probably target the largest set that a 
 			   tuner UI could handle per call. |
-| `skipToRank` | query | integer | True | Return a page of results starting with the specified leaderboard rank. 
+| `skipToRank` | query | integer(int64) | True | Return a page of results starting with the specified leaderboard rank. 
 			   The rest of the results will be in sort order by rank. 
 			   This query string can return a continuation token which can be fed back into 
 			   a subsequent query to get "the next page" of results. |

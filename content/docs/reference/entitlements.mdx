@@ -1,13 +1,15 @@
 ---
 title: Entitlements
-description: Media marketplace and catalog endpoints for browsing, searching, and retrieving metadata.
+description: Operations for Entitlements
 ---
 
-# 🛒 Entitlements
+# :key: Entitlements
 
-Media marketplace and catalog endpoints for browsing, searching, and retrieving metadata.
+Operations for Entitlements
 
 **Total:** 14 endpoints
+
+**Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/browse`
 
@@ -27,6 +29,8 @@ Media marketplace and catalog endpoints for browsing, searching, and retrieving 
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/contentRating`
 
 **Media Marketplace Id Content Rating**
@@ -41,15 +45,17 @@ Media marketplace and catalog endpoints for browsing, searching, and retrieving 
 | `filterExplicit` | query | boolean | False | Optional. Filters explicit music. |
 | `filterFamilyOnlyApps` | query | boolean | False | Optional. Filter apps not marked as family friendly. |
 | `filterUnrated` | query | boolean | False | Optional. Determines whether content that is unrated should be included in the response or not. |
-| `maxGameRating` | query | integer | False | Optional. Filters games. |
-| `maxMovieRating` | query | integer | False | Optional. Filters movies above a specific level. |
-| `maxTVRating` | query | integer | False | Optional. Filters TV. |
+| `maxGameRating` | query | integer(int32) | False | Optional. Filters games. |
+| `maxMovieRating` | query | integer(int32) | False | Optional. Filters movies above a specific level. |
+| `maxTVRating` | query | integer(int32) | False | Optional. Filters TV. |
 
 ### Responses
 
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/crossMediaGroupSearch`
 
@@ -70,6 +76,8 @@ Media marketplace and catalog endpoints for browsing, searching, and retrieving 
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/details`
 
@@ -99,6 +107,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/fields`
 
 **Media Marketplace Id Fields**
@@ -118,6 +128,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/metadata/mediaGroups`
 
 **Media Marketplace Id Metadata Media Groups**
@@ -135,6 +147,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/metadata/mediaGroups/{mediagroup}/mediaItemTypes`
 
@@ -155,6 +169,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes`
 
 **Media Marketplace Id Metadata Media Item Types**
@@ -172,6 +188,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/fields`
 
@@ -192,6 +210,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners`
 
 **Media Marketplace Id Metadata Media Item Types Queryrefiners**
@@ -210,6 +230,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners/{queryrefinername}`
 
@@ -231,6 +253,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `eds.xboxlive.com`
+
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/queryrefiners/{queryrefiner}/subQueryRefinerValues`
 
 **Media Marketplace Id Metadata Media Item Types Queryrefiners Sub Query Refiner Values**
@@ -241,8 +265,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `mediaitemtype` | path | string | True | The mediaitemtype parameter |
 | `queryrefiner` | path | string | True | The queryrefiner parameter |
+| `mediaitemtype` | path | string | True | The mediaitemtype parameter |
 | `marketplaceid` | path | string | True | Required. String value obtained from theWindows.Xbox.ApplicationModel.Store.Configuration.MarketplaceId. |
 
 ### Responses
@@ -250,6 +274,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/metadata/mediaItemTypes/{mediaitemtype}/sortorders`
 
@@ -269,6 +295,8 @@ The list of keys that can be used to match the condition sets is as follows.Plat
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `eds.xboxlive.com`
 
 ## GET `/media/{marketplaceid}/singleMediaGroupSearch`
 

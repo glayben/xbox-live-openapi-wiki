@@ -1,13 +1,15 @@
 ---
 title: Presence
-description: User presence, device status, and broadcasting information.
+description: Operations for Presence
 ---
 
-# 🟢 Presence
+# :signal_strength: Presence
 
-User presence, device status, and broadcasting information.
+Operations for Presence
 
 **Total:** 9 endpoints
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## POST `/users/batch`
 
@@ -37,6 +39,8 @@ token, and so on. Default value: 1. |
 |--------|-------------|
 | 200 | Success |
 
+**Description:** **Domain:** `userpresence.xboxlive.com`
+
 ## GET `/users/me`
 
 **Users Me**
@@ -64,6 +68,8 @@ token, and so on. Default value: 1. |
 | Status | Description |
 |--------|-------------|
 | 200 | Success |
+
+**Description:** **Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/me/groups/{moniker}`
 
@@ -108,6 +114,8 @@ token, and so on. Default value: 1. |
 | 500 | Request Timeout |
 | 503 | Request Timeout |
 
+**Description:** **Domain:** `userpresence.xboxlive.com`
+
 ## GET `/users/xuid/{xuid}`
 
 **Users Xuid**
@@ -118,7 +126,7 @@ token, and so on. Default value: 1. |
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `xuid` | path | integer | True | Xbox User ID (XUID) of the target user. |
+| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
 | `level` | query | string | False | Optional.user: Returns only the user node.device: Returns user node and device nodes.title: Default. Returns the whole tree except activity.all: Returns the whole tree, including activity-level presence. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
 Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
@@ -137,39 +145,7 @@ token, and so on. Default value: 1. |
 |--------|-------------|
 | 200 | Success |
 
-## POST `/users/xuid/{xuid}/devices/current/titles/current`
-
-**Users Xuid Devices Current Titles Current**
-
-**OperationId:** `postUsersXuidDevicesCurrentTitlesCurrent`
-
-### Parameters
-
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `xuid` | path | integer | True | Xbox User ID (XUID) of the target user. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
-| `Content-Type` | header | string | True | The mime type of the body of the request 
-Example value: application/json. |
-| `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
-| `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
-
-### Request Body
-
-- **Media type:** `application/json`
-- **Schema:** [`JSON_TitleRequest`](#)
-
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**Description:** **Domain:** `userpresence.xboxlive.com`
 
 ## DELETE `/users/xuid/{xuid}/devices/current/titles/current`
 
@@ -181,7 +157,7 @@ token, and so on. Default value: 1. |
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `xuid` | path | integer | True | Xbox User ID (XUID) of the target user. |
+| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
 Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
 | `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
@@ -201,6 +177,45 @@ token, and so on. Default value: 1. |
 | Status | Description |
 |--------|-------------|
 | 204 | Success |
+
+**Description:** **Domain:** `userpresence.xboxlive.com`
+
+## POST `/users/xuid/{xuid}/devices/current/titles/current`
+
+**Users Xuid Devices Current Titles Current**
+
+**OperationId:** `postUsersXuidDevicesCurrentTitlesCurrent`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
+Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
+                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Content-Type` | header | string | True | The mime type of the body of the request 
+Example value: application/json. |
+| `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
+| `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
+request will only be routed to that service after verifying the validity of the header, the claims in the auth 
+token, and so on. Default value: 1. |
+
+### Request Body
+
+**Content-Type:** `application/json`
+
+Schema: [`JSON_TitleRequest`](#json_titlerequest)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
+**Description:** **Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/groups/{moniker}`
 
@@ -247,6 +262,8 @@ token, and so on. Default value: 1. |
 | 500 | Request Timeout |
 | 503 | Request Timeout |
 
+**Description:** **Domain:** `userpresence.xboxlive.com`
+
 ## GET `/users/xuid/{xuid}/groups/{moniker}/broadcasting`
 
 **Users Xuid Groups Moniker Broadcasting**
@@ -291,6 +308,8 @@ token, and so on. Default value: 1. |
 | 406 | Not Acceptable |
 | 500 | Request Timeout |
 | 503 | Request Timeout |
+
+**Description:** **Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/groups/{moniker}/broadcasting/count`
 

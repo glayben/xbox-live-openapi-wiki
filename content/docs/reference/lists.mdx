@@ -1,13 +1,52 @@
 ---
 title: Lists
-description: PINS (People I Know) list management endpoints.
+description: Operations for Lists
 ---
 
-# 📋 Lists
+# :clipboard: Lists
 
-PINS (People I Know) list management endpoints.
+Operations for Lists
 
 **Total:** 4 endpoints
+
+**Domain:** `eplists.xboxlive.com`
+
+## DELETE `/users/xuid/xuid/lists/PINS/{listname}`
+
+**Users Xuid Xuid Lists Pins List Name**
+
+**OperationId:** `deleteUsersXuidXuidListsPinsListName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | query | string | True | Xbox User ID (XUID). |
+| `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
+| `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
+| `indexes` | query | string | False | Optional. Specifies where to remove items. Supported values: 0, positive integers, and "end". Default value: 0. |
+| `Authorization` | header | string | True |  |
+| `X-XBL-Contract-Version` | header | integer | True |  |
+| `Content-Type` | header | string | True |  |
+| `If-Match` | header | string | True |  |
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | OK |
+| 201 | Created |
+| 304 | Not Modified |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 412 | Precondition Failed |
+| 500 | Internal Server Error |
+| 501 | Not Implemented |
+| 503 | Service Unavailable |
+
+**Description:** **Domain:** `eplists.xboxlive.com`
 
 ## GET `/users/xuid/xuid/lists/PINS/{listname}`
 
@@ -22,8 +61,8 @@ PINS (People I Know) list management endpoints.
 | `xuid` | query | string | True | Xbox User ID (XUID). |
 | `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
 | `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
-| `skipItems` | query | integer | False | Optional. Number of items to skip in the enumeration before returning results. Default value: 0. |
-| `maxItems` | query | integer | False | Optional. Maximum number of items to return. The default is 25 items if no maximum is specified in the request.  
+| `skipItems` | query | integer(int32) | False | Optional. Number of items to skip in the enumeration before returning results. Default value: 0. |
+| `maxItems` | query | integer(int32) | False | Optional. Maximum number of items to return. The default is 25 items if no maximum is specified in the request.  
 			   The service does not place a maximum on this value; if the value is greater than the number of items in the list, 
 			   then all items will be returned with no error. |
 | `filterItemId` | query | string | False | Optional. Specifies the item to find in the list. Returns all instances of the item in the list. 
@@ -58,6 +97,8 @@ PINS (People I Know) list management endpoints.
 | 500 | Internal Server Error |
 | 501 | Not Implemented |
 | 503 | Service Unavailable |
+
+**Description:** **Domain:** `eplists.xboxlive.com`
 
 ## POST `/users/xuid/xuid/lists/PINS/{listname}`
 
@@ -96,6 +137,8 @@ PINS (People I Know) list management endpoints.
 | 501 | Not Implemented |
 | 503 | Service Unavailable |
 
+**Description:** **Domain:** `eplists.xboxlive.com`
+
 ## PUT `/users/xuid/xuid/lists/PINS/{listname}`
 
 **Users Xuid Xuid Lists Pins List Name**
@@ -109,41 +152,6 @@ PINS (People I Know) list management endpoints.
 | `xuid` | query | string | True | Xbox User ID (XUID). |
 | `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
 | `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
-| `Authorization` | header | string | True |  |
-| `X-XBL-Contract-Version` | header | integer | True |  |
-| `Content-Type` | header | string | True |  |
-| `If-Match` | header | string | True |  |
-
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 412 | Precondition Failed |
-| 500 | Internal Server Error |
-| 501 | Not Implemented |
-| 503 | Service Unavailable |
-
-## DELETE `/users/xuid/xuid/lists/PINS/{listname}`
-
-**Users Xuid Xuid Lists Pins List Name**
-
-**OperationId:** `deleteUsersXuidXuidListsPinsListName`
-
-### Parameters
-
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `xuid` | query | string | True | Xbox User ID (XUID). |
-| `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
-| `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
-| `indexes` | query | string | False | Optional. Specifies where to remove items. Supported values: 0, positive integers, and "end". Default value: 0. |
 | `Authorization` | header | string | True |  |
 | `X-XBL-Contract-Version` | header | integer | True |  |
 | `Content-Type` | header | string | True |  |

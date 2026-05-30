@@ -1,13 +1,15 @@
 ---
 title: Reputation
-description: Player feedback submission and reputation reset.
+description: Operations for Reputation
 ---
 
-# ⭐ Reputation
+# :star: Reputation
 
-Player feedback submission and reputation reset.
+Operations for Reputation
 
 **Total:** 5 endpoints
+
+**Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/batchfeedback`
 
@@ -24,6 +26,8 @@ Player feedback submission and reputation reset.
 | 404 | Not Found |
 | 500 | Internal Server Error |
 | 503 | Service Unavailable |
+
+**Description:** **Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/me/resetreputation`
 
@@ -43,8 +47,9 @@ token, and so on. Default value: 101. |
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_ResetReputation`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_ResetReputation`](#json_resetreputation)
 
 ### Responses
 
@@ -56,6 +61,8 @@ token, and so on. Default value: 101. |
 | 404 | Not Found |
 | 500 | Internal Server Error |
 | 503 | Service Unavailable |
+
+**Description:** **Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/deleteuserdata`
 
@@ -67,7 +74,7 @@ token, and so on. Default value: 101. |
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `xuid` | path | integer | True | Xbox User ID (XUID) of the user whose data is being deleted. |
+| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the user whose data is being deleted. |
 
 ### Responses
 
@@ -79,6 +86,8 @@ token, and so on. Default value: 101. |
 | 404 | Not Found |
 | 500 | Internal Server Error |
 | 503 | Service Unavailable |
+
+**Description:** **Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/feedback`
 
@@ -99,8 +108,9 @@ token, and so on. Default value: 101. |
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_Feedback`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_Feedback`](#json_feedback)
 
 ### Responses
 
@@ -112,6 +122,8 @@ token, and so on. Default value: 101. |
 | 406 | Not Acceptable |
 | 408 | Request Timeout |
 | 409 | Conflict |
+
+**Description:** **Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/resetreputation`
 
@@ -132,8 +144,9 @@ token, and so on. Default value: 101. |
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_ResetReputation`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_ResetReputation`](#json_resetreputation)
 
 ### Responses
 

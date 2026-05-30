@@ -1,11 +1,11 @@
 ---
 title: Game Clips
-description: Game DVR clip management — upload, download, and manage game clips.
+description: Operations for Game Clips
 ---
 
-# 🎮 Game Clips
+# :clapper: Game Clips
 
-Game DVR clip management — upload, download, and manage game clips.
+Operations for Game Clips
 
 **Total:** 8 endpoints
 
@@ -50,8 +50,9 @@ Game DVR clip management — upload, download, and manage game clips.
 
 ### Request Body
 
-- **Media type:** `application/json`
-- **Schema:** [`JSON_InitialUploadRequest`](#)
+**Content-Type:** `application/json`
+
+Schema: [`JSON_InitialUploadRequest`](#json_initialuploadrequest)
 
 ### Responses
 
@@ -62,37 +63,6 @@ Game DVR clip management — upload, download, and manage game clips.
 | 401 | Unauthorized |
 | 403 | Forbidden |
 | 503 | Not Acceptable |
-
-## POST `/users/me/scids/{scid}/clips/{gameclipid}`
-
-**Users Me Scids Clips Game Clip Id**
-
-**OperationId:** `postUsersMeScidsClipsGameClipId`
-
-### Parameters
-
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `scid` | path | string | True | Service Config ID of the resource that is being accessed. Must match the SCID of the authenticated user. |
-| `gameclipid` | path | string | True | GameClip ID of the resource that is being accessed. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:Xauth=&lt;authtoken&gt; |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Examples: 1, vnext. |
-| `Content-Type` | header | string | True | MIME type of the response body. Example:application/json. |
-| `Accept` | header | string | True | Acceptable values of Content-Type. Example:application/json. |
-| `Cache-Control` | header | string | True | Polite request to specify caching behavior. |
-| `Accept-Encoding` | header | string | False | Acceptable compression encodings. Example values: gzip, deflate, identity. |
-| `ETag` | header | string | False | Used for cache optimization. Example value: "686897696a7c876b7e". |
-
-### Request Body
-
-- **Media type:** `application/json`
-- **Schema:** [`JSON_UpdateMetadataRequest`](#)
-
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
 
 ## DELETE `/users/me/scids/{scid}/clips/{gameclipid}`
 
@@ -124,6 +94,38 @@ Game DVR clip management — upload, download, and manage game clips.
 | 404 | Not Found |
 | 503 | Not Acceptable |
 
+## POST `/users/me/scids/{scid}/clips/{gameclipid}`
+
+**Users Me Scids Clips Game Clip Id**
+
+**OperationId:** `postUsersMeScidsClipsGameClipId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service Config ID of the resource that is being accessed. Must match the SCID of the authenticated user. |
+| `gameclipid` | path | string | True | GameClip ID of the resource that is being accessed. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:Xauth=&lt;authtoken&gt; |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Examples: 1, vnext. |
+| `Content-Type` | header | string | True | MIME type of the response body. Example:application/json. |
+| `Accept` | header | string | True | Acceptable values of Content-Type. Example:application/json. |
+| `Cache-Control` | header | string | True | Polite request to specify caching behavior. |
+| `Accept-Encoding` | header | string | False | Acceptable compression encodings. Example values: gzip, deflate, identity. |
+| `ETag` | header | string | False | Used for cache optimization. Example value: "686897696a7c876b7e". |
+
+### Request Body
+
+**Content-Type:** `application/json`
+
+Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
+
+### Responses
+
+| Status | Description |
+|--------|-------------|
+| 200 | Success |
+
 ## GET `/users/{ownerid}/clips`
 
 **Users Owner Id Clips**
@@ -135,9 +137,9 @@ Game DVR clip management — upload, download, and manage game clips.
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `ownerid` | path | string | True | User identity of the user whose resource is being accessed. Supported formats: "me" or "xuid(123456789)". Maximum length: 16. |
-| `skipItems` | query | integer | False | Optional. Return the items starting at N+1 in the collection (i.e., skip N items). |
+| `skipItems` | query | integer(int32) | False | Optional. Return the items starting at N+1 in the collection (i.e., skip N items). |
 | `continuationToken` | query | string | False | Optional. Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. Maximum size: 36. |
-| `maxItems` | query | integer | False | Optional. Maximum number of items to return from the collection (can be combined with skipItems and continuationToken to return a range of items). The service may provide a default value if maxItems is not present and may return fewer than maxItems (even if the last page of results has not yet been returned). |
+| `maxItems` | query | integer(int32) | False | Optional. Maximum number of items to return from the collection (can be combined with skipItems and continuationToken to return a range of items). The service may provide a default value if maxItems is not present and may return fewer than maxItems (even if the last page of results has not yet been returned). |
 | `order` | query | string | False | Optional. Specifies if list is returned in (D)escending (highest value first) or (A)scending (lowest value first) order. Default: D. |
 | `type` | query | string | False | Optional. Comma-delimited set of the type of clips to return. Default: All. |
 | `eventId` | query | string | False | Optional. Comma-delimited set of eventIDs to filter results by. Default: Null. |
@@ -231,7 +233,7 @@ Game DVR clip management — upload, download, and manage game clips.
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `uri` | path | string | True | TheuploadUrifield within theInitialUploadResponseobject. |
-| `blockNum` | query | integer | True | Required ifexpectedBlocksis set. Zero-indexed block number determining ordering of block in file. For example, ifexpectedBlocksis 7, thenblockNumcan be from 0 to 6. |
+| `blockNum` | query | integer(int64) | True | Required ifexpectedBlocksis set. Zero-indexed block number determining ordering of block in file. For example, ifexpectedBlocksis 7, thenblockNumcan be from 0 to 6. |
 | `uploadId` | query | string | True | Required. Opaque ID inGameClipsServiceUploadResponseobject. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:Xauth=&lt;authtoken&gt; |
 | `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Examples: 1, vnext. |
