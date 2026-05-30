@@ -13,7 +13,7 @@ Open an issue describing the problem. Include the endpoint URL, expected behavio
 
 ## Making Changes
 
-The spec lives in the [xbox-live-openapi](https://github.com/glayben/xbox-live-openapi) repository. The generator script parses the official Microsoft HTML documentation to produce the OpenAPI YAML.
+The spec lives in the [xbox-live-openapi](https://github.com/glayben/xbox-live-openapi) repository as `xbox-live-openapi.yaml`.
 
 Key areas for contribution:
 
@@ -22,22 +22,14 @@ Key areas for contribution:
 - **Tag grouping** — improve endpoint categorization across service domains
 - **Documentation** — update this wiki with corrections or clarifications
 
-## Regenerating the Spec
-
-```bash
-cd xbox-live-openapi
-python generate_openapi.py
-```
-
-This regenerates `xbox-live-openapi.yaml` from the source HTML docs.
-
 ## Updating the Go Client
 
-After regenerating the spec, update the Go client:
+After updating the spec, regenerate the Go client:
 
 ```bash
 cd go-xbox-live
 cp ../xbox-live-openapi/xbox-live-openapi.yaml api.yaml
 go generate ./...
 go build ./...
+rm api.yaml
 ```
