@@ -1,57 +1,43 @@
 ---
 title: Contributing
-description: How to contribute to the Xbox Live REST API OpenAPI spec.
+description: How to contribute to the Xbox Live REST API OpenAPI spec and wiki.
 ---
 
 # Contributing
 
-Contributions are welcome! The spec is generated from the official Microsoft HTML documentation. If you find errors, missing endpoints, or incorrect schemas, here's how to help.
+Contributions are welcome! If you find errors, missing endpoints, or incorrect schemas in the spec, here's how to help.
 
-## How It Works
+## Reporting Issues
 
-The generator script `generate_openapi.py`:
-
-1. Parses HTML files from `XboxLiveAPIs/REST/` (Windows-1252 encoded)
-2. Extracts endpoints, parameters, schemas, and descriptions
-3. Converts `xuid({xuid})` path notation to OpenAPI `xuid/{xuid}` format
-4. Builds the complete `xbox-live-openapi.yaml` specification
+Open an issue describing the problem. Include the endpoint URL, expected behavior, and any relevant Microsoft documentation links.
 
 ## Making Changes
 
-### Fixing a Schema
+The spec lives in the [xbox-live-openapi](https://github.com/glayben/xbox-live-openapi) repository. The generator script parses the official Microsoft HTML documentation to produce the OpenAPI YAML.
 
-Edit the JSON schema parsing in `generate_openapi.py`:
+Key areas for contribution:
 
-- `parse_json_schema()` — schema property extraction
-- `resolve_type()` — type mapping from HTML type strings
+- **Schemas** — fix incorrect property types or missing fields
+- **Endpoints** — add missing endpoints or update path parameters
+- **Tag grouping** — improve endpoint categorization across service domains
+- **Documentation** — update this wiki with corrections or clarifications
 
-### Adding/Updating Endpoints
-
-Endpoint parsing is handled by:
-
-- `extract_description()` — human-readable endpoint descriptions
-- `extract_domain()` — server domain extraction
-- `extract_uri_params()` / `extract_query_params()` — parameter extraction
-- `path_to_operation_id()` — operation ID generation
-
-### Improving Tag Grouping
-
-Tag assignments are in:
-
-- `DOMAIN_TAGS` — maps server domains to tag names
-- `PATH_PREFIX_TAGS` — fallback path-to-tag mapping for endpoints without domain info
-
-## Regenerating
+## Regenerating the Spec
 
 ```bash
+cd xbox-live-openapi
 python generate_openapi.py
 ```
 
-This will regenerate `xbox-live-openapi.yaml` and print endpoint/path/schema counts.
+This regenerates `xbox-live-openapi.yaml` from the source HTML docs.
 
 ## Updating the Go Client
 
+After regenerating the spec, update the Go client:
+
 ```bash
-oapi-codegen -generate types,client -package xboxlive xbox-live-openapi.yaml > client/client_gen.go
-cd client && go test ./...
+cd go-xbox-live
+cp ../xbox-live-openapi/xbox-live-openapi.yaml api.yaml
+go generate ./...
+go build ./...
 ```
