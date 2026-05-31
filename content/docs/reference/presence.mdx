@@ -3,7 +3,7 @@ title: Presence
 description: Operations for Presence
 ---
 
-# 📶 Presence
+# 🟢 Presence
 
 Operations for Presence
 
@@ -21,25 +21,32 @@ Operations for Presence
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one supported by Presence is application/json, but it must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example values: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
 | `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `xuid` | string | No | The Xbox User ID (XUID) of the target user. The presence data provided is for this user. |
+| `devices` | array of string | No | List of the user's device records. |
+| `state` | string | No | User's activity on Xbox LIVE. Possible values:Online: User has at least one device record.Away: User is signed into Xbox LIVE but not active in any title.Offline: User is not present on any device. |
+| `lastSeen` | string | No | The last seen information is only available when the user has no valid DeviceRecords. If the object was removed from the cache, its data might not be returned, because there is no persistent store. |
+
+This method returns a PresenceRecord .
+
+```json
+{ xuid:"0123456789", state:"online", devices: [{ type:"D", titles: [{ id:"12341234", name:"Contoso 5", state:"active", placement:"fill", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Team Deathmatch on Nirvana" } }, { id:"12341235", name:"Contoso Waypoint", timestamp:"2012-09-17T07:15:23.4930000", placement:"snapped", state:"active", activity: { richPresence:"Using radar" } }] }, { type:W8, titles: [{ id:"23452345", name:"Contoso Gamehelp", state:"active", placement:"full", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Nirvana page", } }] }] }
+```
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/me`
 
@@ -52,24 +59,31 @@ token, and so on. Default value: 1. |
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `level` | query | string | True | Optional.user: Returns only the user node.device: Returns user node and device nodes.title: Default. Returns the whole tree except activity.all: Returns the whole tree, including activity-level presence. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one supported by Presence is application/json, but it must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example values: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `xuid` | string | No | The Xbox User ID (XUID) of the target user. The presence data provided is for this user. |
+| `devices` | array of string | No | List of the user's device records. |
+| `state` | string | No | User's activity on Xbox LIVE. Possible values:Online: User has at least one device record.Away: User is signed into Xbox LIVE but not active in any title.Offline: User is not present on any device. |
+| `lastSeen` | string | No | The last seen information is only available when the user has no valid DeviceRecords. If the object was removed from the cache, its data might not be returned, because there is no persistent store. |
+
+This method returns a PresenceRecord .
+
+```json
+{ xuid:"0123456789", state:"online", devices: [{ type:"D", titles: [{ id:"12341234", name:"Contoso 5", state:"active", placement:"fill", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Team Deathmatch on Nirvana" } }, { id:"12341235", name:"Contoso Waypoint", timestamp:"2012-09-17T07:15:23.4930000", placement:"snapped", state:"active", activity: { richPresence:"Using radar" } }] }, { type:W8, titles: [{ id:"23452345", name:"Contoso Gamehelp", state:"active", placement:"full", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Nirvana page", } }] }] }
+```
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/me/groups/{moniker}`
 
@@ -82,39 +96,41 @@ token, and so on. Default value: 1. |
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `moniker` | path | string | True | String defining the group of users. The only accepted moniker at present is "People", with a capital 'P'. |
-| `level` | query | string | True | Returns the level of detail as specified by this query string. 
-			   Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. 
-			   The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. 
-			   The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the 
-			   ActivityRecord nested object. 
-			   The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level 
-			   (that is, it returns presence for this user down to the details of title). |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `level` | query | string | True | Returns the level of detail as specified by this query string. Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the ActivityRecord nested object. The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level (that is, it returns presence for this user down to the details of title). |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one Presence supports isapplication/json, but it still must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example value: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: userpresence.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 405 | Method Not Allowed |
-| 406 | Not Acceptable |
-| 500 | Request Timeout |
-| 503 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — This API returns an array of PresenceRecord objects, one for each of the XUIDs from the request.
+
+```json
+[ { xuid:"0123456789", state:"online", devices: [ { type:"D", titles: [ { id:"12341234", name:"Contoso 5", lastModified:"2012-09-17T07:15:23.4930000", placement:"full", state:"active", activity: { richPresence:"Playing on Nirvana" }, } ] } ] }, { xuid:"0123456780", state:"online", devices: [ { type:"D", titles: [ { id:"12341235", name:"Contoso Waypoint", lastModified:"2012-09-17T07:15:23.4930000", placement;"full", state:"active", activity: { richPresence:"Viewing stats" }, } ] } ] }, { xuid:"0123456781", state:"online", devices: [ { type:"Win8", titles: [ { id:"23452345", name:"Contoso Gamehelp", state:"active", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Viewing help" } } ] } ] } ]
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**405** — Method Not Allowed
+
+**406** — Not Acceptable
+
+**500** — Request Timeout
+
+**503** — Request Timeout
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}`
 
@@ -128,57 +144,24 @@ token, and so on. Default value: 1. |
 |------|----|------|----------|-------------|
 | `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
 | `level` | query | string | False | Optional.user: Returns only the user node.device: Returns user node and device nodes.title: Default. Returns the whole tree except activity.all: Returns the whole tree, including activity-level presence. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one supported by Presence is application/json, but it must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example values: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — If there is no existing record for the user, a record with no devices is returned.
 
-## DELETE `/users/xuid/{xuid}/devices/current/titles/current`
+```json
+{ xuid:"0123456789", state:"online", devices: [{ type:"D", titles: [{ id:"12341234", name:"Contoso 5", state:"active", placement:"fill", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Team Deathmatch on Nirvana" } }, { id:"12341235", name:"Contoso Waypoint", timestamp:"2012-09-17T07:15:23.4930000", placement:"snapped", state:"active", activity: { richPresence:"Using radar" } }] }, { type:W8, titles: [{ id:"23452345", name:"Contoso Gamehelp", state:"active", placement:"full", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Nirvana page", } }] }] }
+```
 
-**Users Xuid Devices Current Titles Current**
-
-**OperationId:** `deleteUsersXuidDevicesCurrentTitlesCurrent`
-
-### Parameters
-
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
-| `Content-Type` | header | string | True | The mime type of the body of the request 
-Example value: application/json. |
-| `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
-| `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-
-token, and so on. Default value: 1. |
-
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
-
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Domain:** `userpresence.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/devices/current/titles/current`
 
@@ -191,31 +174,57 @@ token, and so on. Default value: 1. |
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
-| `Content-Type` | header | string | True | The mime type of the body of the request 
-Example value: application/json. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Content-Type` | header | string | True | The mime type of the body of the request Example value: application/json. |
 | `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
 | `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Request Body
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_TitleRequest`](#json_titlerequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `id` | integer(int64) | No | Identifier of the title. |
+| `activity` | string | No | In-title information, including rich presence and media information, if available. |
+| `state` | string | No | Whether a user is active or not. This field is required to mark a user as inactive. The default is "active". |
+| `placement` | string | No | The placement mode of the title. Possible values include "full", "fill", "snapped", or "background". The default is "full". |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — In case of success, an HTTP status code of 200 or 201 Created is returned, as appropriate. In case of an error (HTTP 4xx or 5xx), appropriate error information is returned in the response body.
+
+**Domain:** `userpresence.xboxlive.com`
+
+## DELETE `/users/xuid/{xuid}/devices/current/titles/current`
+
+**Users Xuid Devices Current Titles Current**
+
+**OperationId:** `deleteUsersXuidDevicesCurrentTitlesCurrent`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer(int64) | True | Xbox User ID (XUID) of the target user. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `Content-Type` | header | string | True | The mime type of the body of the request Example value: application/json. |
+| `Content-Length` | header | string | True | The length of the request body. Example value: 312. |
+| `Host` | header | string | True | Domain name of the server. Example value: presencebeta.xboxlive.com. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
+
+### Responses
+
+**204** — Success
+
+**Type:** string(binary) — In case of success, HTTP status code is returned with no response body. In case of error (HTTP 4xx or 5xx), appropriate error information is returned in the response body.
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/groups/{moniker}`
 
@@ -229,40 +238,41 @@ Schema: [`JSON_TitleRequest`](#json_titlerequest)
 |------|----|------|----------|-------------|
 | `xuid` | path | string | True | Xbox User ID (XUID) of the user related to the XUIDs in the Group. |
 | `moniker` | path | string | True | String defining the group of users. The only accepted moniker at present is "People", with a capital 'P'. |
-| `level` | query | string | True | Returns the level of detail as specified by this query string. 
-			   Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. 
-			   The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. 
-			   The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the 
-			   ActivityRecord nested object. 
-			   The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level 
-			   (that is, it returns presence for this user down to the details of title). |
+| `level` | query | string | True | Returns the level of detail as specified by this query string. Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the ActivityRecord nested object. The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level (that is, it returns presence for this user down to the details of title). |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one Presence supports isapplication/json, but it still must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example value: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: userpresence.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 405 | Method Not Allowed |
-| 406 | Not Acceptable |
-| 500 | Request Timeout |
-| 503 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — This API returns an array of PresenceRecord objects, one for each of the XUIDs from the request.
+
+```json
+[ { xuid:"0123456789", state:"online", devices: [ { type:"D", titles: [ { id:"12341234", name:"Contoso 5", lastModified:"2012-09-17T07:15:23.4930000", placement:"full", state:"active", activity: { richPresence:"Playing on Nirvana" }, } ] } ] }, { xuid:"0123456780", state:"online", devices: [ { type:"D", titles: [ { id:"12341235", name:"Contoso Waypoint", lastModified:"2012-09-17T07:15:23.4930000", placement;"full", state:"active", activity: { richPresence:"Viewing stats" }, } ] } ] }, { xuid:"0123456781", state:"online", devices: [ { type:"Win8", titles: [ { id:"23452345", name:"Contoso Gamehelp", state:"active", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Viewing help" } } ] } ] } ]
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**405** — Method Not Allowed
+
+**406** — Not Acceptable
+
+**500** — Request Timeout
+
+**503** — Request Timeout
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/groups/{moniker}/broadcasting`
 
@@ -276,40 +286,41 @@ token, and so on. Default value: 1. |
 |------|----|------|----------|-------------|
 | `xuid` | path | string | True | Xbox User ID (XUID) of the user related to the XUIDs in the Group. |
 | `moniker` | path | string | True | String defining the group of users. The only accepted moniker at present is "People", with a capital 'P'. |
-| `level` | query | string | True | Returns the level of detail as specified by this query string. 
-			   Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. 
-			   The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. 
-			   The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the 
-			   ActivityRecord nested object. 
-			   The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level 
-			   (that is, it returns presence for this user down to the details of title). |
+| `level` | query | string | True | Returns the level of detail as specified by this query string. Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the ActivityRecord nested object. The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level (that is, it returns presence for this user down to the details of title). |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one Presence supports isapplication/json, but it still must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example value: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: userpresence.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 405 | Method Not Allowed |
-| 406 | Not Acceptable |
-| 500 | Request Timeout |
-| 503 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — This API retrieves the presence record of the broadcasting users specified by the groups moniker related to the XUID that appears in the URI.
+
+```json
+[ { xuid:"0123456789", state:”online”, devices: [ { type:”D”, titles: [ { id:"12341234", name:"Halo 5", lastModified:"2012-09-17T07:15:23.4930000", placement:"full", state:"active", activity: { richPresence:”Playing on Valhalla”, broadcast: { "id":"broadcast id from broadcasting service", "session":"3f2504e0-4f89-11d3-9a0c-0305e82c3301", "provider":"Twitch", "started":"2014-01-15T15:15:23.493Z", "viewers":42 } }, } ] } ] }, { xuid:"0123456780", state:”online”, devices: [ { type:”D”, titles: [ { id:"12341235", name:"Halo Waypoint", lastModified:"2012-09-17T07:15:23.4930000", placement;"full", state:"active", activity: { richPresence:"Viewing stats" }, } ] } ] }, { xuid:"0123456781", state:”online”, devices: [ { type:"Win8", titles: [ { id:"23452345", name:"Halo Gamehelp", state:"active", timestamp:"2012-09-17T07:15:23.4930000", activity: { richPresence:"Viewing warthog help" } } ] } ] } ]
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**405** — Method Not Allowed
+
+**406** — Not Acceptable
+
+**500** — Request Timeout
+
+**503** — Request Timeout
+
+**Domain:** `userpresence.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/groups/{moniker}/broadcasting/count`
 
@@ -323,37 +334,38 @@ token, and so on. Default value: 1. |
 |------|----|------|----------|-------------|
 | `xuid` | path | string | True | Xbox User ID (XUID) of the user related to the XUIDs in the Group. |
 | `moniker` | path | string | True | String defining the group of users. The only accepted moniker at present is "People", with a capital 'P'. |
-| `level` | query | string | True | Returns the level of detail as specified by this query string. 
-			   Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. 
-			   The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. 
-			   The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the 
-			   ActivityRecord nested object. 
-			   The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level 
-			   (that is, it returns presence for this user down to the details of title). |
+| `level` | query | string | True | Returns the level of detail as specified by this query string. Valid options include "user", "device", "title", and "all".The level "user" is the PresenceRecord object without the DeviceRecord nested object. The level "device" is the PresenceRecord and DeviceRecord objects without the TitleRecord nested object. The level "title" is the PresenceRecord, DeviceRecord, and TitleRecord objects without the ActivityRecord nested object. The level "all" is the entire record, including all nested objects.If this parameter is not provided, the service defaults to the title level (that is, it returns presence for this user down to the details of title). |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-                 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
+| `x-xbl-contract-version` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Example values: 3, vnext. |
 | `Accept` | header | string | True | Content-Types that are acceptable. The only one Presence supports isapplication/json, but it still must be specified in the header. |
 | `Accept-Language` | header | string | True | Acceptable locale for strings in the response. Example value: en-US. |
 | `Host` | header | string | True | Domain name of the server. Example value: userpresence.xboxlive.com. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 405 | Method Not Allowed |
-| 406 | Not Acceptable |
-| 500 | Request Timeout |
-| 503 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userpresence.xboxlive.com`
+**Type:** string(binary) — This API returns a count of the current number of broadcasts given the parameters.
+
+```json
+{ "count":42 }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**405** — Method Not Allowed
+
+**406** — Not Acceptable
+
+**500** — Request Timeout
+
+**503** — Request Timeout
+
+**Domain:** `userpresence.xboxlive.com`

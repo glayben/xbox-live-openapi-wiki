@@ -26,11 +26,9 @@ Operations for Profile
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `profile.xboxlive.com`
+**Domain:** `profile.xboxlive.com`
 
 ## PUT `/users/me/gamerpic`
 
@@ -38,16 +36,23 @@ Operations for Profile
 
 **OperationId:** `putUsersMeGamerpic`
 
+### Request Body
+
+**Content-Type:** `image/png`
+
+**Type:** string(binary) — The request body is the raw binary content of a 1080x1080 PNG file. Set the Content-Type header to image/png .
+
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created. |
-| 403 | Forbidden |
-| 500 | Error |
+**200** — OK
 
-**Description:** **Domain:** `profile.xboxlive.com`
+**201** — Created.
+
+**403** — Forbidden
+
+**500** — Error
+
+**Domain:** `profile.xboxlive.com`
 
 ## GET `/users/{userid}/profile/settings/people/{userlist}`
 
@@ -67,8 +72,6 @@ Operations for Profile
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `profile.xboxlive.com`
+**Domain:** `profile.xboxlive.com`

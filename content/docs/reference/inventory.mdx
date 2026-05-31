@@ -25,11 +25,15 @@ Operations for Inventory
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `inventory.xboxlive.com`
+**Type:** string(binary) — The response to a GET request, assuming it passes authentication and is assigned the appropriate authorization context, is a single inventory item with the full set of item properties.
+
+```json
+{inventoryItem}
+```
+
+**Domain:** `inventory.xboxlive.com`
 
 ## GET `/users/me/inventory`
 
@@ -41,26 +45,38 @@ Operations for Inventory
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `availability` | query | string | True | The current availability of items to return. Default is "Available" which returns items for which the current date falls between the start date and the end date range.
-                  Other values include "All", which returns all items, and "Unavailable" which returns items for which the current date falls outside the start date and end date range and it therefore not
-                  currently available. |
-| `container` | query | string | True | Optional. If you set the value to the Product ID of a game, then the results from the
-                inventory only include items related to that game. This is especially useful when calling
-                the inventory from your server to filter results down to a specific game's products. |
+| `availability` | query | string | True | The current availability of items to return. Default is "Available" which returns items for which the current date falls between the start date and the end date range. Other values include "All", which returns all items, and "Unavailable" which returns items for which the current date falls outside the start date and end date range and it therefore not currently available. |
+| `container` | query | string | True | Optional. If you set the value to the Product ID of a game, then the results from the inventory only include items related to that game. This is especially useful when calling the inventory from your server to filter results down to a specific game's products. |
 | `expandSatisfyingEntitlements` | query | string | True | A flag that indicates if the response includes all satisfying entitlements that the user has within the results returned. The default is "false".When this parameter is used with a value of "true", any products that are granted to the user through satisfying entitlements such as bundled items, Xbox 360 purchases migrated to Xbox One, subscription benefits, etc. are added to the results.When this value is "false" then only the parent items such as the Bundle's ProductID are returned in the results and not the individual included items.NoteUsing this parameter with a value of "true" is only supported if the itemType parameter is not included in the URI, otherwise you will receive an HTTP 400 error. |
 | `itemType` | query | string | True | The type of items to return. The default is "all", which indicates that all items should be returned. Otherwise, only items with the specified type will be returned. |
 | `productIds` | query | string | True | A collection of ProductIds that you want to specifically retrieve from the user's inventory, separated by ','.If the user does not have a supplied ProductID in their inventory results, that item will not appear in the results from the API call. If you pass in the productID of a bundle along with the expandSatisfyingEntitlements parameter set to true, all items included in the bundle are returned in the call results (whether you specified their productIds in your query string or not). |
-| `state` | query | string | True | The state of the items to return. The default is "all", which returns all items. Other values are "Enabled", which indicates that only itemsthat are enabled should be returned,
-                  "Suspended", which indicates that only items that are suspended should be returned, "Expired", which indicates that only items which have expired should be returned, "Cancelled",
-                  which indicates that only items that are cancelled should be returned, and "Renewed", which indicates that only items that have been renewed should be returned. |
+| `state` | query | string | True | The state of the items to return. The default is "all", which returns all items. Other values are "Enabled", which indicates that only itemsthat are enabled should be returned, "Suspended", which indicates that only items that are suspended should be returned, "Expired", which indicates that only items which have expired should be returned, "Cancelled", which indicates that only items that are cancelled should be returned, and "Renewed", which indicates that only items that have been renewed should be returned. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `inventory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `url` | string | No | Unique identifier for this specific inventory item. |
+| `itemType` | string | No | Type of the item. Current values areUnknown,Game,Movie,TVShow,MusicVideo,GameTrial,ViralVideo,TVEpisode,TVSeason,TVSeries,VideoPreview,Poster,Podcast,Image,BoxArt,ArtistPicture,GameContent,GameDemo,Theme,XboxOriginalGame,GamerTile,ArcadeGame,GameConsumable,Album,AlbumDisc,AlbumArt,GameVideo,BackgroundArt,TVTrailer,GameTrailer,VideoShort,Bundle,XnaCommunityGame,Promotional,MovieTrailer,SlideshowPreviewImage,ServerBackedGames,Marketplace,AvatarItem,LiveApp,WebGame,MobileGame,MobilePdlc,MobileConsumable,App,MetroGame,MetroGameContent,MetroGameConsumable,GameLayer,GameActivity,GameV2,SubscriptionV2, andSubscription.NoteGames are designated byGameV2, consumables areGameConsumable, and durable DLC isGameContent. |
+| `titleID` | string | No | Unique identifier of the title associated with this inventory item. This is not applicable to all item types. |
+| `containers` | string | No | This is the set of "containers" that contain this item. A user's inventory can be queried for items that belong to a specific container. These containers are determined when the item is added to the inventory by purchase. |
+| `obtained` | string(date-time) | No | Date and time the item was added to the user's inventory. |
+| `startDate` | string(date-time) | No | Date and time the item became or will become available for use. |
+| `endDate` | string(date-time) | No | Date and time the item became or will become unusable. |
+| `state` | string | No | The state of the item. Allowed values areEnabled,Suspended,Expired,Canceled,Renewed. |
+| `trial` | boolean | No | Required. True if this entitlement is a trial; otherwise, false. If you buy the trial version of an entitlement and then buy the full version, you will receive both. |
+| `trialTimeRemaining` | string | No | Nullable. How much time is remaining on the trial, in minutes. |
+| `consumable` | string | No | If the items is consumable, this contains an inline representation of the unique identifier (link) for the consumable inventory item, as well as its current quantity. |
+
+If the call is successful, the service returns an array of inventory items. See inventoryItem (JSON) .
+
+```json
+{ "pagingInfo": { "continuationToken": string, "totalItems": int }, "items": { "url": string, "itemType": "Music", "titleId": string, "containers": string, "obtained": DateTime, "startDate": DateTime, "endDate": DateTime, "state": "Enabled" }
+```
+
+**Domain:** `inventory.xboxlive.com`
 
 ## POST `/{itemid}`
 
@@ -76,8 +92,12 @@ Operations for Inventory
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `inventory.xboxlive.com`
+**Type:** string(binary) — The response to the POST, assuming it passes authentication and is assigned the appropriate authorization context is a an acknolodgement of receipt with the same transactionId passed to the service in the POST request, the consumable item's URL, and the item's new quantity value.
+
+```json
+{ "transactionId": String "url": String "newQuantity": Int }
+```
+
+**Domain:** `inventory.xboxlive.com`

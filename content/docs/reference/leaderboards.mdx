@@ -36,18 +36,27 @@ Operations for Leaderboards
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `leaderboards.xboxlive.com`
+pagingInfo pagingInfo section Optional. Only present when maxItems is specified in the request. continuationToken 64-bit unsigned integer Required. Specifies what value to feed back into the skipItems query parameter to get the next page of results for that URI if desired. If no pagingInfo is returned then there is no next page of data to be obtained. totalItems 64-bit unsigned integer Required. Total number of entries in the leaderboard. Example value: 1234567890 leaderboardInfo leaderboardInfo section Required. Always returned. Contains the metadata about the leaderboard requested. displayName string Not used. totalCount string (64-bit unsigned integer) Required. Total number of entries in the leaderboard. Example value: 1234567890 columnDefinition JSON object Required. Describes the column in the leaderboard. columnDefinition.displayName string Required. A descriptive name of the column in the leaderboard. columnDefinition.statName string Required. The name of the user stat that the leaderboard is based on. columnDefinition.type string Required. The data type of the user stat in the column. userList userList section Required. Always returned. Contains the actual user scores for the leaderboard requested. gamertag string Required. The gamertag of the user in the leaderboard entry. xuid 64-bit unsigned integer Required. The Xbox user ID of the user in the leaderboard entry. percentile string Required. The user's percentile rank in the leaderboard. rank string Required. The user's numeric rank in the leaderboard. value string Required. The user's value of the stat on which the leaderboard is based. valueMetadata string Required. A string of comma separated string pairs, in the format "\"name\" : \"value\", ..." If there is no metadata, this value is an empty string. The following request URI depicts skipping to rank on a global leaderboard. In order to return value metadata, the following header must also be specified. The URI above returns the following JSON response. Sample response: Body: https://leaderboards.xboxlive.com/scids/0FA0D955-56CF-49DE-8668-05D82E6D45C4/leaderboards/TotalFlagsCaptured?include=valuemetadata&maxItems=3&skipToRank=15000
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+Gets a predefined global leaderboard along with any metadata associated with the leaderboard values.
+
+**Domain:** `leaderboards.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/scids/{scid}/stats/{statnamepeopleallfavorite}`
 
@@ -63,27 +72,12 @@ Operations for Leaderboards
 | `xuid` | path | string | True | Identifier of the user. |
 | `scid` | path | string | True | Identifier of the service configuration that contains the resource being accessed. |
 | `statname` | query | string | True | Unique identifier of the user stat resource being accessed. |
-| `allfavorite` | query | string | True | Whether to rank the stat values (scores) 
-				   for all known contacts of the current user or only those contacts 
-                   designated as favorite people by that user. |
-| `maxItems` | query | integer(int64) | True | Maximum number of leaderboard records to return in a page of results. 
-			   If not specified, a default number will be returned (10). 
-			   The max value for maxItems is still undefined, but we want to avoid large data sets, 
-			   so this value should probably target the largest set that a 
-			   tuner UI could handle per call. |
-| `skipToRank` | query | integer(int64) | True | Return a page of results starting with the specified leaderboard rank. 
-			   The rest of the results will be in sort order by rank. 
-			   This query string can return a continuation token which can be fed back into 
-			   a subsequent query to get "the next page" of results. |
-| `skipToUser` | query | string | True | Return a page of leaderboard results around the specified gamer xuid, 
-			   regardless of that user’s rank or score. The page will be ordered by percentile rank 
-			   with the specified user in the last position of the page for predefined views, 
-			   or in the middle for stat leaderboard views. There is nocontinuationTokenprovided for this type of query. |
-| `continuationToken` | query | string | True | If a previous call returned acontinuationToken, 
-			   then the caller can pass back that token "as is" in a query string 
-			   to get the next page of results. |
-| `sort` | query | string | False | Specify whether to rank the list of players from low-to-high value order ("ascending") 
-                   or high-to-low value order ("descending"). This is an optional parameter; the default is descending order. |
+| `allfavorite` | query | string | True | Whether to rank the stat values (scores) for all known contacts of the current user or only those contacts designated as favorite people by that user. |
+| `maxItems` | query | integer(int64) | True | Maximum number of leaderboard records to return in a page of results. If not specified, a default number will be returned (10). The max value for maxItems is still undefined, but we want to avoid large data sets, so this value should probably target the largest set that a tuner UI could handle per call. |
+| `skipToRank` | query | integer(int64) | True | Return a page of results starting with the specified leaderboard rank. The rest of the results will be in sort order by rank. This query string can return a continuation token which can be fed back into a subsequent query to get "the next page" of results. |
+| `skipToUser` | query | string | True | Return a page of leaderboard results around the specified gamer xuid, regardless of that user’s rank or score. The page will be ordered by percentile rank with the specified user in the last position of the page for predefined views, or in the middle for stat leaderboard views. There is nocontinuationTokenprovided for this type of query. |
+| `continuationToken` | query | string | True | If a previous call returned acontinuationToken, then the caller can pass back that token "as is" in a query string to get the next page of results. |
+| `sort` | query | string | False | Specify whether to rank the list of players from low-to-high value order ("ascending") or high-to-low value order ("descending"). This is an optional parameter; the default is descending order. |
 | `Authorization` | header | string | True |  |
 | `Content-Type` | header | string | True |  |
 | `X-RequestedServiceVersion` | header | string | True |  |
@@ -92,15 +86,26 @@ Operations for Leaderboards
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `leaderboards.xboxlive.com`
+**Type:** string(binary) — Request for social leaderboard, no paging: https://leaderboards.xboxlive.com/users/xuid(2533274916402282)/scids/c1ba92a9-0000-0000-0000-000000000000/stats/EnemyDefeats/people/all?sort=descending
+
+```json
+{ "pagingInfo": null, "leaderboardInfo": { "displayName": "Kills", "totalCount": 3, "columns": [ { "displayName": "Kills", "statName": "enemydefeats", "type": "integer" } ] }, "userList": [ { "gamertag":"xxxSniper39", "xuid":"1234567890123555", "percentile":1.0, "rank":1, "values": [ "47" ] }, { "gamertag":"WarriorSaint", "xuid":"2533274916402282", "percentile":0.66, "rank":2, "values": [ "42" ] }, { "gamertag":"WhockaWhocka", "xuid":"1234567890123666", "percentile":0.33, "rank":3, "values": [ "12" ] } ] }
+```
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**Domain:** `leaderboards.xboxlive.com`

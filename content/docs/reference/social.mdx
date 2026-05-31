@@ -31,13 +31,24 @@ Operations for Social
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 403 | Forbidden |
+**200** — OK
 
-**Description:** **Domain:** `social.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `people` | array of string | No | ThePersonobjects that make up the people list. |
+| `totalCount` | integer(int64) | No | Total number ofPersonobjects available in the set. This value can be used by clients for paging because it represents the size of the whole set, not just the most recent response. Example value: 680. |
+
+If the call is successful, the service returns the total number of people in the caller's people collection, and an array containing the caller's people collection. See PeopleList (JSON) .
+
+```json
+{ "people": [ { "xuid": "2603643534573573", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573572", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573577", "isFollowingCaller": false, "isFavorite": false }, ], "totalCount": 3 }
+```
+
+**400** — Bad Request
+
+**403** — Forbidden
+
+**Domain:** `social.xboxlive.com`
 
 ## POST `/users/{ownerid}/people/xuids`
 
@@ -60,18 +71,43 @@ Operations for Social
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_XuidList`](#json_xuidlist)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `xuids` | array of string | No | List of Xbox User ID (XUID) values on which an operation should be performed or data should be returned. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 204 | No Content |
-| 400 | Bad Request |
-| 403 | Forbidden |
+**200** — OK
 
-**Description:** **Domain:** `social.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `people` | array of string | No | ThePersonobjects that make up the people list. |
+| `totalCount` | integer(int64) | No | Total number ofPersonobjects available in the set. This value can be used by clients for paging because it represents the size of the whole set, not just the most recent response. Example value: 680. |
+
+A response body is only sent when the request method is "get". There is no response body for "add" or "remove". If a "get" method call is successful, the service returns the total number of people in the caller's people collection, and an array containing the caller's people collection. No response is returned for "add" and "remove" methods. See PeopleList (JSON) .
+
+```json
+{ "people": [ { "xuid": "2603643534573573", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573572", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573577", "isFavorite": false, "isFollowingCaller": false }, ], "totalCount": 3 }
+```
+
+**204** — No Content
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `people` | array of string | No | ThePersonobjects that make up the people list. |
+| `totalCount` | integer(int64) | No | Total number ofPersonobjects available in the set. This value can be used by clients for paging because it represents the size of the whole set, not just the most recent response. Example value: 680. |
+
+A response body is only sent when the request method is "get". There is no response body for "add" or "remove". If a "get" method call is successful, the service returns the total number of people in the caller's people collection, and an array containing the caller's people collection. No response is returned for "add" and "remove" methods. See PeopleList (JSON) .
+
+```json
+{ "people": [ { "xuid": "2603643534573573", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573572", "isFavorite": true, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }, { "xuid": "2603643534573577", "isFavorite": false, "isFollowingCaller": false }, ], "totalCount": 3 }
+```
+
+**400** — Bad Request
+
+**403** — Forbidden
+
+**Domain:** `social.xboxlive.com`
 
 ## GET `/users/{ownerid}/people/{targetid}`
 
@@ -91,14 +127,28 @@ Schema: [`JSON_XuidList`](#json_xuidlist)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 403 | Forbidden |
-| 404 | Not Found |
+**200** — OK
 
-**Description:** **Domain:** `social.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `xuid` | string | No | Required. Xbox User ID (XUID) in decimal form. Example value: 2603643534573573. |
+| `isFavorite` | boolean | No | Required. Whether this person is one that the user cares about more. Because users can have a very large number of people in their People list, favorite people should be prioritized in experiences and shown before others that are not favorites. |
+| `isFollowingCaller` | boolean | No | Optional. Whether this person is following the user on whose behalf the API call was made. |
+| `socialNetworks` | array of string | No | Optional. Within which external networks the user and this person have a relationship. |
+
+If the call is successful, the service returns the target person. See Person (JSON) .
+
+```json
+{ "xuid": "2603643534573581", "isFavorite": false, "isFollowingCaller": false, "socialNetworks": ["LegacyXboxLive"] }
+```
+
+**400** — Bad Request
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**Domain:** `social.xboxlive.com`
 
 ## GET `/users/{ownerid}/summary`
 
@@ -110,20 +160,35 @@ Schema: [`JSON_XuidList`](#json_xuidlist)
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). 
-Example values:me,xuid(2603643534573581),gt(SomeGamertag) |
+| `ownerid` | path | string | True | Identifier of the user whose resource is being accessed. The possible values are "me", xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). Example values:me,xuid(2603643534573581),gt(SomeGamertag) |
 | `Authorization` | header | string | True | Authorization data for . This is typically an encrypted XSTS token. Example value:XBL3.0 x=[hash];[token]. |
-| `x-xbl-contract-version` | header | string | False | Build name/number of the  service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. 
-Example values: 1 |
+| `x-xbl-contract-version` | header | string | False | Build name/number of the service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Example values: 1 |
 | `Accept` | header | string | False | Content-Types that are acceptable. All responses will beapplication/json. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 403 | Forbidden |
+**200** — OK
 
-**Description:** **Domain:** `social.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `hasCallerMarkedTargetAsFavorite` | boolean | No | Whether the caller has marked the target as a favorite. Example values: true |
+| `hasCallerMarkedTargetAsKnown` | boolean | No | Whether the caller has marked the target as known. Example values: true |
+| `isCallerFollowingTarget` | boolean | No | Whether the caller is following the target. Example values: true |
+| `isTargetFollowingCaller` | boolean | No | Whether the target is following the caller. Example values: true |
+| `legacyFriendStatus` | string | No | Legacy friend status of the target as seen by the caller. Can be "None", "MutuallyAccepted", "OutgoingRequest", or "IncomingRequest". Example values: "MutuallyAccepted" |
+| `recentChangeCount` | integer(int64) | No | Optional. Number of recent changes in the target's social graph. This value will only exist when a user is viewing their own summary. Example values: 5 |
+| `targetFollowerCount` | integer(int64) | No | Number of People that are following the target. Example values: 1308 |
+| `targetFollowingCount` | integer(int64) | No | Number of People that the target is following. Example values: 112 |
+| `watermark` | string | No | Optional. Recent change watermark for the target. This value will only exist when a user is viewing their own summary. Example values: 5 |
+
+See PersonSummary (JSON) .
+
+```json
+{ "targetFollowingCount": 87, "targetFollowerCount": 19, "isCallerFollowingTarget": true, "isTargetFollowingCaller": false, "hasCallerMarkedTargetAsFavorite": true, "hasCallerMarkedTargetAsKnown": true, "legacyFriendStatus": "None", "recentChangeCount": 5, "watermark": "5246775845000319351" }
+```
+
+**400** — Bad Request
+
+**403** — Forbidden
+
+**Domain:** `social.xboxlive.com`

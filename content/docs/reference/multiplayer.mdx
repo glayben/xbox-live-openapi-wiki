@@ -19,11 +19,11 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — None. An invite handle.
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/handles/query`
 
@@ -35,34 +35,26 @@ Operations for Multiplayer
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
-            are to be retrieved. |
-| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
-            the user must be active in the session for it to be included. |
-| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
-            not joined to become an active player. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
-            Sessions in which the user is "ready" but not "active" count as inactive. |
-| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
-            If this parameter is set to "open", the query should include only open sessions. If it
-            is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
-            specifies that only sessions with a major session version of 2 or less should be
-            included. The version number must be less than or equal to the request's contract version
-            mod 100. |
-| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
-            0 and 100. |
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they are to be retrieved. |
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default, the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has not joined to become an active player. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing. Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility. If this parameter is set to "open", the query should include only open sessions. If it is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2 specifies that only sessions with a major session version of 2 or less should be included. The version number must be less than or equal to the request's contract version mod 100. |
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between 0 and 100. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — The handles are retrieved as an array of handle structures, with a unique ID embedded in each structure.
+
+```json
+{ "results": [ { "id": "11111111-ebe0-42da-885f-033860a818f6", "type": "activity", "version": 1, "sessionRef": { "scid": "8dfb0100-ebe0-42da-885f-033860a818f6", "templateName": "party", "name": "e3a836aeac6f4cbe9bcab985494d3175" }, "titleId": "1234567", "ownerXuid": "3212", { "id": "11111111-ebe0-42da-885f-033860a818f7", "type": "activity", "version": 1, "sessionRef": { "scid": "8dfb0100-ebe0-42da-885f-033860a818f6", "templateName": "TitleStorageTestDefault", "name": "795fcaa7-8377-4281-bd7e-e86c12843632" }, "titleId": "1234567", "ownerXuid": "3212", } }] }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/handles/{handle-id}`
 
@@ -79,11 +71,19 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## PUT `/handles/{handle-id}/session`
 
@@ -100,11 +100,9 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## DELETE `/handles/{handleid}`
 
@@ -120,11 +118,9 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/handles/{handleid}/session`
 
@@ -140,11 +136,19 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/qosservers`
 
@@ -163,11 +167,15 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameserverds.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return a JSON object with the following members. Member Description qosservers An array of server information. serverFqdn The fully qualified domain name of the server. serverSecureDeviceAddress The secure device address of the server. targetLocation The geographic location of the server.
+
+```json
+{ “qosServers” : [ { "serverFqdn" : "xblqosncus.cloudapp.net", "serverSecureDeviceAddress" : "<base-64 encoded blob>", "targetLocation" : "North Central US" }, { "serverFqdn" : "xblqoswus.cloudapp.net", "serverSecureDeviceAddress" : "<base-64 encoded blob>", "targetLocation" : "West US" }, ] }
+```
+
+**Domain:** `gameserverds.xboxlive.com`
 
 ## POST `/serviceconfigs/{scid}/batch`
 
@@ -180,34 +188,26 @@ Operations for Multiplayer
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
-| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
-            are to be retrieved. |
-| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
-            the user must be active in the session for it to be included. |
-| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
-            not joined to become an active player. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
-            Sessions in which the user is "ready" but not "active" count as inactive. |
-| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
-            If this parameter is set to "open", the query should include only open sessions. If it
-            is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
-            specifies that only sessions with a major session version of 2 or less should be
-            included. The version number must be less than or equal to the request's contract version
-            mod 100. |
-| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
-            0 and 100. |
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they are to be retrieved. |
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default, the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has not joined to become an active player. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing. Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility. If this parameter is set to "open", the query should include only open sessions. If it is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2 specifies that only sessions with a major session version of 2 or less should be included. The version number must be less than or equal to the request's contract version mod 100. |
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between 0 and 100. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — The return from this method is a JSON array of session references, with some session data included inline.
+
+```json
+{ "results": [ { "xuid": "9876", // If the session was found from a xuid, that xuid. "startTime": "2009-06-15T13:45:30.0900000Z", "sessionRef": { "scid": "foo", "templateName": "bar", "name": "session-seven" }, "accepted": 4, // Approximate number of non-reserved members. "status": "active", // or "reserved" or "inactive". This is the state of the user in the session, not the session itself. Only present if the session was found using a xuid. "visibility": "open", // or "private", "visible", or "full" "joinRestriction": "local", // or "followed". Only present if 'visibility' is "open" or "full" and the session has a join restriction. "myTurn": true, // Not present is the same as 'false'. Only present if the session was found using a xuid. "keywords": [ "one", "two" ] } ] }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/serviceconfigs/{scid}/hoppers/{hoppername}`
 
@@ -224,11 +224,15 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `momatch.xboxlive.com`
+**Type:** string(binary) — Member Description ticketId GUID The ID for the ticket being created. waitTime 32-bit signed integer The average wait time for the hopper (integral number of seconds).
+
+```json
+{ "ticketId":"0584338f-a2ff-4eb9-b167-c0e8ddecae72", "waitTime":60 }
+```
+
+**Domain:** `momatch.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/hoppers/{hoppername}/tickets/{ticketid}`
 
@@ -247,11 +251,9 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `momatch.xboxlive.com`
+**Domain:** `momatch.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/hoppers/{name}/stats`
 
@@ -268,11 +270,15 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `momatch.xboxlive.com`
+**Type:** string(binary) — Member Type Description hopperName string The name of the selected hopper. waitTime 32-bit signed integer Average matching time for the hopper (an integral number of seconds). population 32-bit signed integer The number of people waiting for matches in the hopper.
+
+```json
+{ "hopperName":"contosoawesome2", "waitTime":30, "population":1 }
+```
+
+**Domain:** `momatch.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessions`
 
@@ -286,33 +292,25 @@ Operations for Multiplayer
 |------|----|------|----------|-------------|
 | `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session ID. |
 | `keyword` | query | string | True | A keyword used to filter results to just sessions identified with that string. |
-| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active 
-               in the sessions. |
-| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have
-               not accepted. This parameter can only be set to true. This setting requires 
-               the caller to have server-level access to the session, or the caller's XUID claim
-               to match the Xbox user ID filter. |
-| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have
-               accepted but are not actively playing. This parameter can only be set to true. |
-| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can
-               only be set to true. It is valid only when querying your own sessions, or when querying
-               server-to-server. Setting this parameter to true requires the caller to have 
-               server-level access to the session, or the caller's XUID claim to match the 
-               Xbox user ID filter. |
-| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results.
-               Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
-| `version` | query | string | True | A positive integer indicating the major session version or lower of the
-               sessions to include. The value must be less than or equal to the request's
-               contract version modulo 100. |
+| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active in the sessions. |
+| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have not accepted. This parameter can only be set to true. This setting requires the caller to have server-level access to the session, or the caller's XUID claim to match the Xbox user ID filter. |
+| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have accepted but are not actively playing. This parameter can only be set to true. |
+| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can only be set to true. It is valid only when querying your own sessions, or when querying server-to-server. Setting this parameter to true requires the caller to have server-level access to the session, or the caller's XUID claim to match the Xbox user ID filter. |
+| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results. Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
+| `version` | query | string | True | A positive integer indicating the major session version or lower of the sessions to include. The value must be less than or equal to the request's contract version modulo 100. |
 | `take` | query | string | True | A positive integer indicating the maximum number of sessions to retrieve. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — The return from this method is a JSON array of session references, with some session data included inline.
+
+```json
+{ "results": [ { "xuid": "9876", // If the session was found from a xuid, that xuid. "startTime": "2009-06-15T13:45:30.0900000Z", "sessionRef": { "scid": "foo", "templateName": "bar", "name": "session-seven" }, "accepted": 4, // Approximate number of non-reserved members. "status": "active", // or "reserved" or "inactive". This is the state of the user in the session, not the session itself. Only present if the session was found using a xuid. "visibility": "open", // or "private", "visible", or "full" "joinRestriction": "local", // or "followed". Only present if 'visibility' is "open" or "full" and the session has a join restriction. "myTurn": true, // Not present is the same as 'false'. Only present if the session was found using a xuid. "keywords": [ "one", "two" ] } ] }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessiontemplates`
 
@@ -329,11 +327,9 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}`
 
@@ -350,11 +346,9 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/batch`
 
@@ -368,34 +362,26 @@ Operations for Multiplayer
 |------|----|------|----------|-------------|
 | `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session identifier. |
 | `sessiontemplatename` | path | string | True | Name of the current instance of the session template. Part 2 of the session identifier. |
-| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they
-            are to be retrieved. |
-| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default,
-            the user must be active in the session for it to be included. |
-| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has
-            not joined to become an active player. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing.
-            Sessions in which the user is "ready" but not "active" count as inactive. |
-| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying
-            your own sessions, or when querying a specific user's sessions server-to-server. |
-| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility.
-            If this parameter is set to "open", the query should include only open sessions. If it
-            is set to "private", theprivateparameter must be set to true. |
-| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2
-            specifies that only sessions with a major session version of 2 or less should be
-            included. The version number must be less than or equal to the request's contract version
-            mod 100. |
-| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between
-            0 and 100. |
+| `keyword` | query | string | True | A keyword, for example, "foo", that must be found in sessions or templates if they are to be retrieved. |
+| `xuid` | query | integer(int64) | True | The Xbox user ID, for example, "123", for sessions to include in the query. By default, the user must be active in the session for it to be included. |
+| `reservations` | query | boolean | True | True to include sessions for which the user is set as a reserved player but has not joined to become an active player. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `inactive` | query | boolean | True | True to include sessions that the user has accepted but is not actively playing. Sessions in which the user is "ready" but not "active" count as inactive. |
+| `private` | query | boolean | True | True to include private sessions. This parameter is only used when querying your own sessions, or when querying a specific user's sessions server-to-server. |
+| `visibility` | query | string | True | Visibility state for the sessions. Possible values are defined by theMultiplayerSessionVisibility. If this parameter is set to "open", the query should include only open sessions. If it is set to "private", theprivateparameter must be set to true. |
+| `version` | query | integer(int32) | True | The maximum session version that should be included. For example, a value of 2 specifies that only sessions with a major session version of 2 or less should be included. The version number must be less than or equal to the request's contract version mod 100. |
+| `take` | query | integer(int32) | True | The maximum number of sessions to retrieve. This number must be between 0 and 100. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — The return from this method is a JSON array of session references, with some session data included inline.
+
+```json
+{ "results": [ { "xuid": "9876", // If the session was found from a xuid, that xuid. "startTime": "2009-06-15T13:45:30.0900000Z", "sessionRef": { "scid": "foo", "templateName": "bar", "name": "session-seven" }, "accepted": 4, // Approximate number of non-reserved members. "status": "active", // or "reserved" or "inactive". This is the state of the user in the session, not the session itself. Only present if the session was found using a xuid. "visibility": "open", // or "private", "visible", or "full" "joinRestriction": "local", // or "followed". Only present if 'visibility' is "open" or "full" and the session has a join restriction. "myTurn": true, // Not present is the same as 'false'. Only present if the session was found using a xuid. "keywords": [ "one", "two" ] } ] }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions`
 
@@ -410,33 +396,25 @@ Operations for Multiplayer
 | `sessiontemplatename` | path | string | True | The sessiontemplatename parameter |
 | `scid` | path | string | True | Service configuration identifier (SCID). Part 1 of the session ID. |
 | `keyword` | query | string | True | A keyword used to filter results to just sessions identified with that string. |
-| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active
-            in the sessions. |
-| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have
-            not accepted. This parameter can only be set to true. This setting requires
-            the caller to have server-level access to the session, or the caller's XUID claim
-            to match the Xbox user ID filter. |
-| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have
-            accepted but are not actively playing. This parameter can only be set to true. |
-| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can
-            only be set to true. It is valid only when querying your own sessions, or when querying
-            server-to-server. Setting this parameter to true requires the caller to have
-            server-level access to the session, or the caller's XUID claim to match the
-            Xbox user ID filter. |
-| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results.
-            Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
-| `version` | query | string | True | A positive integer indicating the major session version or lower of the
-            sessions to include. The value must be less than or equal to the request's
-            contract version modulo 100. |
+| `xuid` | query | string | True | Xbox user IDs for the users for whom to retrieve sessions. The users must be active in the sessions. |
+| `reservations` | query | string | True | Value indicating if the list of sessions includes those that the users have not accepted. This parameter can only be set to true. This setting requires the caller to have server-level access to the session, or the caller's XUID claim to match the Xbox user ID filter. |
+| `inactive` | query | string | True | Value indicating if the list of sessions includes those that the users have accepted but are not actively playing. This parameter can only be set to true. |
+| `private` | query | string | True | Value indicating if the list of sessions includes private sessions. This parameter can only be set to true. It is valid only when querying your own sessions, or when querying server-to-server. Setting this parameter to true requires the caller to have server-level access to the session, or the caller's XUID claim to match the Xbox user ID filter. |
+| `visibility` | query | string | True | An enumeration value indicating visibility status used in filtering results. Currently this parameter can only be set to Open to include open sessions. SeeMultiplayerSessionVisibility. |
+| `version` | query | string | True | A positive integer indicating the major session version or lower of the sessions to include. The value must be less than or equal to the request's contract version modulo 100. |
 | `take` | query | string | True | A positive integer indicating the maximum number of sessions to retrieve. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — The return from this method is a JSON array of session references, with some session data included inline.
+
+```json
+{ "results": [ { "xuid": "9876", // If the session was found from a xuid, that xuid. "startTime": "2009-06-15T13:45:30.0900000Z", "sessionRef": { "scid": "foo", "templateName": "bar", "name": "session-seven" }, "accepted": 4, // Approximate number of non-reserved members. "status": "active", // or "reserved" or "inactive". This is the state of the user in the session, not the session itself. Only present if the session was found using a xuid. "visibility": "open", // or "private", "visible", or "full" "joinRestriction": "local", // or "followed". Only present if 'visibility' is "open" or "full" and the session has a join restriction. "myTurn": true, // Not present is the same as 'false'. Only present if the session was found using a xuid. "keywords": [ "one", "two" ] } ] }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## GET `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
 
@@ -454,11 +432,19 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## PUT `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}`
 
@@ -476,11 +462,15 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+**Type:** string(binary) — Sample response body for creating or joining a session:
+
+```json
+{ "contractVersion": 104, "correlationId": "0FE81338-EE96-46E3-A3B5-2DBBD6C41C3B", "nextTimer": "2009-06-15T13:45:30.0900000Z", "initializing": { "stage": "measuring", "stageStartTime": "2009-06-15T13:45:30.0900000Z", "episode": 1 }, "hostCandidates": [ "ab90a362", "99582e67" ], "constants": { "system": {"visibility": "open"}, "custom": {} }, "properties": { "system": { "turn": [] }, "custom": { "myProperty": "myValue" } }, "members": { "1": { "properties": { "system": { }, "custom": { } }, "constants": { "system": { "xuid": "5500461" }, "custom": { } } "gamertag": "stacy", "deviceToken": "9f4032ba7", "reserved": true, "activeTitleId": "8397267", "joinTime": "2009-06-15T13:45:30.0900000Z", "turn": true, "initializationFailure": "latency", "initializationEpisode": 1, "next": 4 }, }, "membersInfo": { "first": 1, "next": 4, "count": 1, "accepted": 0 }, "servers": { "name": { "constants": { }, "properties": { } } } }
+```
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/me`
 
@@ -498,11 +488,19 @@ Operations for Multiplayer
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/members/{index}`
 
@@ -523,15 +521,29 @@ Operations for Multiplayer
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## DELETE `/serviceconfigs/{scid}/sessiontemplates/{sessiontemplatename}/sessions/{sessionname}/servers/{server-name}`
 
@@ -552,15 +564,29 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | Success |
+**204** — Success
 
-**Description:** **Domain:** `sessiondirectory.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `constants` | object | No | Read-only settings that are merged with the session template to produce the constants for the session. |
+| `properties` | object | No | Changes to be merged into the session properties. |
+| `members.me` | object | No | Constants and properties that work much like their top-level counterparts. Any PUT method requires the user to be a member of the session, and adds the user if necessary. If "me" is specified as null, the member making the request is removed from the session. |
+| `members` | object | No | Other objects that represent users to add to the session, keyed by a zero-based index. The number of members in a request always starts with 0, even if the session already contains members. Members are added to the session in the order in which they appear in the request. Member properties can only be set by the user to whom they belong. |
+| `servers` | object | No | Values indicating updates and additions to the session's set of associated server participants. If a server is specified as null, that server entry is removed from the session. |
+
+See the response structure in MultiplayerSession (JSON) .
+
+**Domain:** `sessiondirectory.xboxlive.com`
 
 ## POST `/titles/{titleid}/clusters`
 
@@ -582,11 +608,15 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameserverms.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return a JSON object with the following members. Member Description pollIntervalMilliseconds Recommended interval in ms to poll for completion. Note that this is not an estimate of when the cluster will be ready, but rather a recommendation for how frequently the caller should poll for a status update given the current pool of subscriptions and request and fulfillment rates. fulfillmentState Indicates whether the provided session was allocated a resource immediately, "Fulfilled", added to the queue for the availability of a future resource, "Queued", or aborted, "Aborted", due to the inability to fulfill the request immediately when the request specified abortIfQueued as "true".
+
+```json
+{ "pollIntervalMilliseconds" : "1000", "fulfillmentState" : "Fulfilled" | "Queued" | "Aborted" }
+```
+
+**Domain:** `gameserverms.xboxlive.com`
 
 ## POST `/titles/{titleid}/sessionhosts`
 
@@ -603,11 +633,15 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameserverms.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return a JSON object with the following members. Member Description hostName The host name of the instance. portMappings The port mappings. region Region the instance is hosted in. secureContext The secure device address.
+
+```json
+{ "hostName": "r111ybf4drgo12kq25tc-082yo7y9sz72f2odtq1ya5yhda-155169995-ncus.cloudapp.net", "portMappings": [ { "Key": "GSDKTCPTest", "Value": { "internal": 10100, "external": 10103 } }, { "Key": "GSDKUDPTest", "Value": { "internal": 5000, "external": 5000 } } ], "region": "WestUS", "secureContext": "AQDc8Hen/QCDJwWRPcW/1QEEAiABAACdOJU8JNujcXyUPwUBCnue+g==" }
+```
+
+**Domain:** `gameserverms.xboxlive.com`
 
 ## GET `/titles/{titleid}/sessions/{sessionid}/allocationStatus`
 
@@ -619,16 +653,20 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `sessionid` | path | string | True | The sessionid parameter |
 | `titleid` | path | string | True | The titleid parameter |
+| `sessionid` | path | string | True | The sessionid parameter |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameserverds.xboxlive.com`
+If the call is successful, the service will return a JSON object with the following members. Member Description description Returns empty string (left in for backwards compatibility). clusterId Returns empty string (left in for backwards compatibility). hostName The URL of the session host. status Indicates either Queued, Fulfilled, or Aborted. sessionHostId The session host ID. sessionId The client provided (at allocation time) session ID. secureContext The secure device address. portMappings The port mappings for the instance. region The location of the instance. ticketId The current session ID (left in for backwards compatibility). gameHostId The current sessionHostId (left in for backwards compatibility). A title should only retry the call to the service when the following response codes are received: 200—Success 400—Request contains invalid parameters 401—Unauthorized 404—The title ID or ticket ID was invalid or not found 500—Unexpected server error.
+
+```json
+{ "hostName": "r111ybf4drgo12kq25tc-082yo7y9sz72f2odtq1ya5yhda-155169995-ncus.cloudapp.net", "portMappings": [ { "Key": "GSDKTCPTest", "Value": { "internal": 10100, "external": 10103 } }, { "Key": "GSDKUDPTest", "Value": { "internal": 5000, "external": 5000 } } ], "status",:"Fulfilled", "region": "WestUS", "secureContext": "AQDc8Hen/QCDJwWRPcW/1QEEAiABAACdOJU8JNujcXyUPwUBCnue+g==", "sessionId": "05328154-1bbe-4f5b-8caa-4e44106712f9", "description": "", "clusterId": "", "sessionHostId": "r111ybf4drgo12kq25tc-082yo7y9sz72f2odtq1ya5yhda-155169995-ncus.GSDKAgent_IN_0.0", "ticketId": "05328154-1bbe-4f5b-8caa-4e44106712f9", "gameHostId": "r111ybf4drgo12kq25tc-082yo7y9sz72f2odtq1ya5yhda-155169995-ncus.GSDKAgent_IN_0.0"
+```
+
+**Domain:** `gameserverds.xboxlive.com`
 
 ## POST `/titles/{titleid}/variants`
 
@@ -650,8 +688,12 @@ Schema: [`JSON_MultiplayerSessionRequest`](#json_multiplayersessionrequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameserverds.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return a JSON object with the following members. Member Description variants An array of variants. variantId The Id of a variant. name The name of a variant. isPublisher rank gameVariantSchemaId variantSchemas An array of variant schemas. variantSchemaId The Id of the schema. schemaContent The schema contents name Name of the schema gsiSets An array of GSI sets. minRequiredPlayers The minimum number of players for the variant. maxAllowedPlayers The maximum number of players for the variant. gsiSetId The Id of the GSI set. gsiSetName The name of the GSI set. selectionOrder variantSchemaId Id of the varaint schema used in the GSI set.
+
+```json
+{ "variants": [ { "variantId": "8B6EF8A0-7807-42C4-9CB0-1D9B8B8CE742", "name": "tankWarsV2.0", "isPublisher": "true", "rank": "1", "gameVariantSchemaId": "9742DBA5-23FD-4760-9D74-6CFA211B9CFB" }], "variantSchemas": [ { "variantSchemaId": "9742DBA5-23FD-4760-9D74-6CFA211B9CFB", "schemaContent": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?><xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"root\"></xs:element></xs:schema>" "name": "tanksSchema" }], "gsiSets": [{ "minRequiredPlayers": "5", "maxAllowedPlayers": "10", "gsiSetId": "B28047F5-B52F-477E-97C2-4C1C39E31D42", "gsiSetName": "TanksGSISet", "selectionOrder": "1", "variantSchemaId": "9742DBA5-23FD-4760-9D74-6CFA211B9CFB" }] }
+```
+
+**Domain:** `gameserverds.xboxlive.com`

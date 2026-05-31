@@ -11,43 +11,6 @@ Operations for Lists
 
 **Domain:** `eplists.xboxlive.com`
 
-## DELETE `/users/xuid/xuid/lists/PINS/{listname}`
-
-**Users Xuid Xuid Lists Pins List Name**
-
-**OperationId:** `deleteUsersXuidXuidListsPinsListName`
-
-### Parameters
-
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `xuid` | query | string | True | Xbox User ID (XUID). |
-| `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
-| `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
-| `indexes` | query | string | False | Optional. Specifies where to remove items. Supported values: 0, positive integers, and "end". Default value: 0. |
-| `Authorization` | header | string | True |  |
-| `X-XBL-Contract-Version` | header | integer | True |  |
-| `Content-Type` | header | string | True |  |
-| `If-Match` | header | string | True |  |
-
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 412 | Precondition Failed |
-| 500 | Internal Server Error |
-| 501 | Not Implemented |
-| 503 | Service Unavailable |
-
-**Description:** **Domain:** `eplists.xboxlive.com`
-
 ## GET `/users/xuid/xuid/lists/PINS/{listname}`
 
 **Users Xuid Xuid Lists Pins List Name**
@@ -62,21 +25,10 @@ Operations for Lists
 | `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
 | `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
 | `skipItems` | query | integer(int32) | False | Optional. Number of items to skip in the enumeration before returning results. Default value: 0. |
-| `maxItems` | query | integer(int32) | False | Optional. Maximum number of items to return. The default is 25 items if no maximum is specified in the request.  
-			   The service does not place a maximum on this value; if the value is greater than the number of items in the list, 
-			   then all items will be returned with no error. |
-| `filterItemId` | query | string | False | Optional. Specifies the item to find in the list. Returns all instances of the item in the list. 
-			   Allows the client to quickly determine if and where an item is in a list.  
-			   Handy for large lists to determine all instances of an item without iterating through the entire list. Default value: null. |
-| `filterContentType` | query | string | False | Optional. Specifies a comma-separated list of content types to return (will not return types not in the list).
-			   Used to only get certain content types from a list.  A comma-separated list of content types is used for this filter.
-			   (Multiple content types can be queried in one call.)  Content types supported include all the media types defined by Entertainment Discovery Services (EDS).
-			   Default value: null (all content types). |
-| `filterDeviceType` | query | string | False | Optional. Specifies a comma-separated list of device types to return (will not return types not in the list).
-			   Filters the return set to only return items which have been inserted from a specific set of device types.  
-			   A comma-separated list of device types is used for this filter (multiple device types can be queried in one call).
-			   Possible values: XboxOne, MCapensis, WindowsPhone, WindowsPhone7, Web, PC, MoLive.
-			   Default value: null (all content types). |
+| `maxItems` | query | integer(int32) | False | Optional. Maximum number of items to return. The default is 25 items if no maximum is specified in the request. The service does not place a maximum on this value; if the value is greater than the number of items in the list, then all items will be returned with no error. |
+| `filterItemId` | query | string | False | Optional. Specifies the item to find in the list. Returns all instances of the item in the list. Allows the client to quickly determine if and where an item is in a list. Handy for large lists to determine all instances of an item without iterating through the entire list. Default value: null. |
+| `filterContentType` | query | string | False | Optional. Specifies a comma-separated list of content types to return (will not return types not in the list). Used to only get certain content types from a list. A comma-separated list of content types is used for this filter. (Multiple content types can be queried in one call.) Content types supported include all the media types defined by Entertainment Discovery Services (EDS). Default value: null (all content types). |
+| `filterDeviceType` | query | string | False | Optional. Specifies a comma-separated list of device types to return (will not return types not in the list). Filters the return set to only return items which have been inserted from a specific set of device types. A comma-separated list of device types is used for this filter (multiple device types can be queried in one call). Possible values: XboxOne, MCapensis, WindowsPhone, WindowsPhone7, Web, PC, MoLive. Default value: null (all content types). |
 | `Authorization` | header | string | True |  |
 | `X-XBL-Contract-Version` | header | integer | True |  |
 | `Content-Type` | header | string | True |  |
@@ -84,21 +36,29 @@ Operations for Lists
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 412 | Precondition Failed |
-| 500 | Internal Server Error |
-| 501 | Not Implemented |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `eplists.xboxlive.com`
+**201** — Created
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**412** — Precondition Failed
+
+**500** — Internal Server Error
+
+**501** — Not Implemented
+
+**503** — Service Unavailable
+
+**Domain:** `eplists.xboxlive.com`
 
 ## POST `/users/xuid/xuid/lists/PINS/{listname}`
 
@@ -113,9 +73,7 @@ Operations for Lists
 | `xuid` | query | string | True | Xbox User ID (XUID). |
 | `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
 | `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
-| `insertIndex` | query | string | False | Optional. Defines where to insert items.  Supported values: 0, positive integers, and "end". 
-			   Any index value greater than the number of list items will add the new item at the bottom of the list, 
-			   and will not insert "blank" space in the list. Default value: 0. |
+| `insertIndex` | query | string | False | Optional. Defines where to insert items. Supported values: 0, positive integers, and "end". Any index value greater than the number of list items will add the new item at the bottom of the list, and will not insert "blank" space in the list. Default value: 0. |
 | `Authorization` | header | string | True |  |
 | `X-XBL-Contract-Version` | header | integer | True |  |
 | `Content-Type` | header | string | True |  |
@@ -123,21 +81,29 @@ Operations for Lists
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 412 | Precondition Failed |
-| 500 | Internal Server Error |
-| 501 | Not Implemented |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `eplists.xboxlive.com`
+**201** — Created
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**412** — Precondition Failed
+
+**500** — Internal Server Error
+
+**501** — Not Implemented
+
+**503** — Service Unavailable
+
+**Domain:** `eplists.xboxlive.com`
 
 ## PUT `/users/xuid/xuid/lists/PINS/{listname}`
 
@@ -159,18 +125,71 @@ Operations for Lists
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 412 | Precondition Failed |
-| 500 | Internal Server Error |
-| 501 | Not Implemented |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `eplists.xboxlive.com`
+**201** — Created
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**412** — Precondition Failed
+
+**500** — Internal Server Error
+
+**501** — Not Implemented
+
+**503** — Service Unavailable
+
+**Domain:** `eplists.xboxlive.com`
+
+## DELETE `/users/xuid/xuid/lists/PINS/{listname}`
+
+**Users Xuid Xuid Lists Pins List Name**
+
+**OperationId:** `deleteUsersXuidXuidListsPinsListName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | query | string | True | Xbox User ID (XUID). |
+| `listtype` | query | string | True | Type of the list (how it is used and how it acts). Always "PINS" for these related methods. |
+| `listname` | path | string | True | Name of the list (which list of a given listtype to act on). Always "XBLPins" for items in Pins. |
+| `indexes` | query | string | False | Optional. Specifies where to remove items. Supported values: 0, positive integers, and "end". Default value: 0. |
+| `Authorization` | header | string | True |  |
+| `X-XBL-Contract-Version` | header | integer | True |  |
+| `Content-Type` | header | string | True |  |
+| `If-Match` | header | string | True |  |
+
+### Responses
+
+**200** — OK
+
+**201** — Created
+
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**412** — Precondition Failed
+
+**500** — Internal Server Error
+
+**501** — Not Implemented
+
+**503** — Service Unavailable
+
+**Domain:** `eplists.xboxlive.com`

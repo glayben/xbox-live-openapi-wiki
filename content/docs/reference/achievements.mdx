@@ -31,22 +31,26 @@ Operations for Achievements
 | `types` | query | string | False | string |
 | `orderBy` | query | string | False | string |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc.
-				 Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Default value: 1. |
 | `x-xbl-contract-version` | header | integer(int64) | False | If present and set to 2, the V2 version of this API will be used. Otherwise, V1. |
-| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). 
-The Achievements service will work through the list until it finds matching localized strings. 
-If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. 
-If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
+| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). The Achievements service will work through the list until it finds matching localized strings. If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `achievements.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `continuationToken` | string | No | An opaque continuation token used to access the next page of results. Maximum 32 characters.Callers can supply this value in thecontinuationTokenquery parameter in order to retrieve the next set of items in the collection. If this property isnull, then there are no additional items in the collection. This property is required and is provided even if the collection is being paged withskipItems. |
+| `totalItems` | integer(int32) | No | The total number of items in the collection. This is not provided if the service is unable to provide a real-time view into the size of the collection. |
+
+If the call is successful, the service returns an array of Achievement (JSON) objects and a PagingInfo (JSON) object.
+
+```json
+{ "achievements": [{ "id":"3", "serviceConfigId":"b5dd9daf-0000-0000-0000-000000000000", "name":"Default NameString for Microsoft Achievements Sample Achievement 3", "titleAssociations": [{ "name":"Microsoft Achievements Sample", "id":3051199919, "version":"abc" }], "progressState":"Achieved", "progression": { "achievementState":"Achieved", "requirements":null, "timeUnlocked":"2013-01-17T03:19:00.3087016Z", }, "mediaAssets": [{ "name":"Icon Name", "type":"Icon", "url":"http://www.xbox.com" }], "platform":"D", "isSecret":true, "description":"Default DescriptionString for Microsoft Achievements Sample Achievement 3", "lockedDescription":"Default UnachievedString for Microsoft Achievements Sample Achievement 3", "productId":"12345678-1234-1234-1234-123456789012", "achievementType":"Challenge", "participationType":"Individual", "timeWindow": { "startDate":"2013-02-01T00:00:00Z", "endDate":"2100-07-01T00:00:00Z" }, "rewards": [{ "name":null, "description":null, "value":"10", "type":"Gamerscore", "valueType":"Int" }, { "name":"Default Name for InAppReward for Microsoft Achievements Sample Achievement 3", "description":"Default Description for InAppReward for Microsoft Achievements Sample Achievement 3", "value":"1", "type":"InApp", "valueType":"String" }], "estimatedTime":"06:12:14", "deeplink":"aWFtYWRlZXBsaW5r", "isRevoked":false }], "pagingInfo": { "continuationToken":null, "totalRecords":1 } }
+```
+
+**Domain:** `achievements.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/achievements/{scid}/{achievementid}`
 
@@ -62,31 +66,33 @@ If still no matching localized strings are found, it uses the default strings pr
 | `scid` | path | string | True | Unique identifier of the service configuration whose achievement is being accessed. |
 | `achievementid` | path | integer(int64) | True | Unique (within the specified SCID) identifier of the achievement that is being accessed. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, 
-				 the claims in the auth token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 1. |
 | `x-xbl-contract-version` | header | string | False | Defaults to V1. |
-| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). 
-The Achievements service will work through the list until it finds matching localized strings. 
-If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. 
-If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
+| `Accept-Language` | header | string | False | List of desired locales and fallbacks (e.g., fr-FR, fr, en-GB, en-WW, en-US). The Achievements service will work through the list until it finds matching localized strings. If none are found, it attempts to match the location defined in the user token, which comes from the user's IP address. If still no matching localized strings are found, it uses the default strings provided by the title developer/publisher. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 301 | Moved Permanently |
-| 307 | Temporary Redirect |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 410 | Gone |
+**200** — OK
 
-**Description:** **Domain:** `achievements.xboxlive.com`
+**301** — Moved Permanently
+
+**307** — Temporary Redirect
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**410** — Gone
+
+**Domain:** `achievements.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/history/titles`
 
@@ -107,8 +113,6 @@ If still no matching localized strings are found, it uses the default strings pr
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `achievements.xboxlive.com`
+**Domain:** `achievements.xboxlive.com`

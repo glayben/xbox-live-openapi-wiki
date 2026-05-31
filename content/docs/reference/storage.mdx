@@ -23,25 +23,53 @@ Operations for Storage
 |------|----|------|----------|-------------|
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-             See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
+
+If the call is successful, the service will return a quotaInfo object.
+
+```json
+{ "quotaInfo": { "usedBytes":619, "quotaBytes":16777216 } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
+
+If the call is successful, the service will return a quotaInfo object.
+
+```json
+{ "quotaInfo": { "usedBytes":619, "quotaBytes":16777216 } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/global/scids/{scid}/data/{pathandfilenametype}`
 
@@ -60,28 +88,38 @@ Operations for Storage
 | `select` | query | string | True | Only usable when type is json. Specifies that the response should only contain a certain property/value of the JSON, as determined by this parameter. Use a "dot" (.) to specify sub-properties and square brackets ('[' and ']') to specify array indices. For example, "array1[4].prop2" specifies the "prop2" property of index 4 of the "array1" array. |
 | `customSelector` | query | string | True | For config type files. Indicates what custom virtual nodes to include. See Title Storage for more information on config type files. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 | `Range` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/global/scids/{scid}/data/{path}`
 
@@ -96,30 +134,64 @@ Operations for Storage
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `path` | path | string | True | The path to the data items to return. All matching directories and subdirectories get returned. Valid characters include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). May be empty. Max length of 256. |
 | `skipItems` | query | integer | True | Return the items starting at N+1 in the collection, for example, skip N items. |
-| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided.
-             In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
-| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. 
-             The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
+| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
+| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## POST `/json/users/batch/scids/{scid}/data/{pathandfilename}`
 
@@ -136,20 +208,35 @@ Operations for Storage
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/json/users/xuid/{xuid}/scids/{scid}`
 
@@ -164,60 +251,53 @@ Operations for Storage
 | `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-             See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-## DELETE `/json/users/xuid/{xuid}/scids/{scid}/data/{pathandfilename}`
+If the call is successful, the service will return a quotaInfo object.
 
-**Json Users Xuid Scids Data Path And File Name**
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-**OperationId:** `deleteJsonUsersXuidScidsDataPathAndFileName`
+**201** — Created
 
-### Parameters
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
-| `scid` | path | string | True | the ID of the service config to look up. |
-| `pathandfilename` | path | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
-| `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
-| `If-Match` | header | string | False |  |
+If the call is successful, the service will return a quotaInfo object.
 
-### Responses
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**400** — Bad Request
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/json/users/xuid/{xuid}/scids/{scid}/data/{pathandfilename}`
 
@@ -234,28 +314,38 @@ Operations for Storage
 | `pathandfilename` | path | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
 | `select` | query | string | True | Only usable when type is json. Specifies that the response should only contain a certain property/value of the JSON, as determined by this parameter. Use a "dot" (.) to specify sub-properties and square brackets ('[' and ']') to specify array indices. For example, "array1[4].prop2" specifies the "prop2" property of index 4 of the "array1" array. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 | `Range` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## PUT `/json/users/xuid/{xuid}/scids/{scid}/data/{pathandfilename}`
 
@@ -273,27 +363,78 @@ Operations for Storage
 | `clientFileTime` | query | string(date-time) | True | Date/Time of the file on whatever client last uploaded the file. |
 | `displayName` | query | string | True | Name of the file that should be shown to the user. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the upload is successful, a 201 is returned with a { } response.
+
+**201** — Created
+
+**Type:** string(binary) — If the upload is successful, a 201 is returned with a { } response.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
+
+## DELETE `/json/users/xuid/{xuid}/scids/{scid}/data/{pathandfilename}`
+
+**Json Users Xuid Scids Data Path And File Name**
+
+**OperationId:** `deleteJsonUsersXuidScidsDataPathAndFileName`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
+| `scid` | path | string | True | the ID of the service config to look up. |
+| `pathandfilename` | path | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `If-Match` | header | string | False |  |
+
+### Responses
+
+**200** — OK
+
+**201** — Created
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/json/users/xuid/{xuid}/scids/{scid}/data/{path}`
 
@@ -309,30 +450,64 @@ Operations for Storage
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `path` | path | string | True | The path to the data items to return. All matching directories and subdirectories get returned. Valid characters include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). May be empty. Max length of 256. |
 | `skipItems` | query | integer | True | Return the items starting at N+1 in the collection, for example, skip N items. |
-| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. 
-             In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
-| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. 
-             The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
+| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
+| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,json", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,json", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,json", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,json", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/sessions/{sessionid}/scids/{scid}`
 
@@ -347,62 +522,53 @@ Operations for Storage
 | `sessionid` | path | string | True | the ID of the session to look up. |
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-             See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-## DELETE `/sessions/{sessionid}/scids/{scid}/data/{pathandfilenametype}`
+If the call is successful, the service will return a quotaInfo (JSON) object.
 
-**Sessions Session Id Scids Data Path And File Name Type**
+```json
+{ "quotaInfo": { "usedBytes":619, "quotaBytes":16777216 } }
+```
 
-**OperationId:** `deleteSessionsSessionIdScidsDataPathAndFileNameType`
+**201** — Created
 
-### Parameters
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
-| `sessionid` | path | string | True | the ID of the session to look up. |
-| `scid` | path | string | True | the ID of the service config to look up. |
-| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
-| `type` | query | string | True | The format of the data. Possible values are binary or json. |
-| `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
-| `If-Match` | header | string | False |  |
+If the call is successful, the service will return a quotaInfo (JSON) object.
 
-### Responses
+```json
+{ "quotaInfo": { "usedBytes":619, "quotaBytes":16777216 } }
+```
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**400** — Bad Request
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/sessions/{sessionid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -421,28 +587,38 @@ Operations for Storage
 | `type` | query | string | True | The format of the data. Possible values are binary or json. |
 | `select` | query | string | True | Only usable when type is json. Specifies that the response should only contain a certain property/value of the JSON, as determined by this parameter. Use a "dot" (.) to specify sub-properties and square brackets ('[' and ']') to specify array indices. For example, "array1[4].prop2" specifies the "prop2" property of index 4 of the "array1" array. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 | `Range` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## PUT `/sessions/{sessionid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -462,27 +638,88 @@ Operations for Storage
 | `clientFileTime` | query | string(date-time) | True | Date/Time of the file on whatever client last uploaded the file. |
 | `displayName` | query | string | True | Name of the file that should be shown to the user. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**201** — Created
+
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
+
+## DELETE `/sessions/{sessionid}/scids/{scid}/data/{pathandfilenametype}`
+
+**Sessions Session Id Scids Data Path And File Name Type**
+
+**OperationId:** `deleteSessionsSessionIdScidsDataPathAndFileNameType`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
+| `sessionid` | path | string | True | the ID of the session to look up. |
+| `scid` | path | string | True | the ID of the service config to look up. |
+| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
+| `type` | query | string | True | The format of the data. Possible values are binary or json. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `If-Match` | header | string | False |  |
+
+### Responses
+
+**200** — OK
+
+**201** — Created
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/sessions/{sessionid}/scids/{scid}/data/{path}`
 
@@ -501,25 +738,61 @@ Operations for Storage
 | `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
 | `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## POST `/trustedplatform/users/batch/scids/{scid}/data/{pathandfilenametype}`
 
@@ -538,20 +811,35 @@ Operations for Storage
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/trustedplatform/users/xuid/{xuid}/scids/{scid}`
 
@@ -566,62 +854,53 @@ Operations for Storage
 | `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-             See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-## DELETE `/trustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
+If the call is successful, the service will return a quotaInfo object.
 
-**Trusted Platform Users Xuid Scids Data Path And File Name Type**
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-**OperationId:** `deleteTrustedPlatformUsersXuidScidsDataPathAndFileNameType`
+**201** — Created
 
-### Parameters
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
-| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
-| `scid` | path | string | True | the ID of the service config to look up. |
-| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
-| `type` | query | string | True | The format of the data. Possible values are binary or json. |
-| `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
-| `If-Match` | header | string | False |  |
+If the call is successful, the service will return a quotaInfo object.
 
-### Responses
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**400** — Bad Request
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/trustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -640,28 +919,38 @@ Operations for Storage
 | `type` | query | string | True | The format of the data. Possible values are binary or json. |
 | `select` | query | string | True | Only usable when type is json. Specifies that the response should only contain a certain property/value of the JSON, as determined by this parameter. Use a "dot" (.) to specify sub-properties and square brackets ('[' and ']') to specify array indices. For example, "array1[4].prop2" specifies the "prop2" property of index 4 of the "array1" array. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 | `Range` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## PUT `/trustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -681,27 +970,88 @@ Operations for Storage
 | `clientFileTime` | query | string(date-time) | True | Date/Time of the file on whatever client last uploaded the file. |
 | `displayName` | query | string | True | Name of the file that should be shown to the user. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**201** — Created
+
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
+
+## DELETE `/trustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
+
+**Trusted Platform Users Xuid Scids Data Path And File Name Type**
+
+**OperationId:** `deleteTrustedPlatformUsersXuidScidsDataPathAndFileNameType`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
+| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
+| `scid` | path | string | True | the ID of the service config to look up. |
+| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
+| `type` | query | string | True | The format of the data. Possible values are binary or json. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `If-Match` | header | string | False |  |
+
+### Responses
+
+**200** — OK
+
+**201** — Created
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/trustedplatform/users/xuid/{xuid}/scids/{scid}/data/{path}`
 
@@ -717,30 +1067,64 @@ Operations for Storage
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `path` | path | string | True | The path to the data items to return. All matching directories and subdirectories get returned. Valid characters include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). May be empty. Max length of 256. |
 | `skipItems` | query | integer | True | Return the items starting at N+1 in the collection, for example, skip N items. |
-| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. 
-             In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
-| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. 
-             The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
+| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
+| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## POST `/untrustedplatform/users/batch/scids/{scid}/data/{pathandfilenametype}`
 
@@ -759,20 +1143,35 @@ Operations for Storage
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the requested files in a multi-part response.
+
+Sample response: HTTP/1.1 200 OK Transfer-Encoding: chunked Content-Type: multipart/form-data; boundary=c0a9fd75-d036-4294-8b7b-85fea15a31bb Body: 228 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="123"; filename="123" HttpStatusCode: 200 ETag: 0x8CF327717411C31 Content-Type: application/octet-stream asdf123 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="456"; filename="456" HttpStatusCode: 200 ETag: 0x8CF32771E954BB8 Content-Type: application/octet-stream asdf456 --c0a9fd75-d036-4294-8b7b-85fea15a31bb Content-Disposition: binary; name="789"; filename="789" HttpStatusCode: 404 --c0a9fd75-d036-4294-8b7b-85fea15a31bb-- 0
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/untrustedplatform/users/xuid/{xuid}/scids/{scid}`
 
@@ -787,62 +1186,53 @@ Operations for Storage
 | `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-             See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-## DELETE `/untrustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
+If the call is successful, the service will return a quotaInfo object.
 
-**Untrusted Platform Users Xuid Scids Data Path And File Name Type**
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-**OperationId:** `deleteUntrustedPlatformUsersXuidScidsDataPathAndFileNameType`
+**201** — Created
 
-### Parameters
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `quotaBytes` | integer(int32) | No | Maximum number of bytes usable by the title. |
+| `usedBytes` | integer(int32) | No | Number of bytes used by the title. |
 
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
-| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
-| `scid` | path | string | True | the ID of the service config to look up. |
-| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
-| `type` | query | string | True | The format of the data. Possible values are binary or json. |
-| `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
-| `If-Match` | header | string | False |  |
+If the call is successful, the service will return a quotaInfo object.
 
-### Responses
+```json
+{ "quotaInfo" : { "usedBytes" : 619, "quotaBytes" : 16777216 } }
+```
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**400** — Bad Request
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/untrustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -861,28 +1251,38 @@ Operations for Storage
 | `type` | query | string | True | The format of the data. Possible values are binary or json. |
 | `select` | query | string | True | Only usable when type is json. Specifies that the response should only contain a certain property/value of the JSON, as determined by this parameter. Use a "dot" (.) to specify sub-properties and square brackets ('[' and ']') to specify array indices. For example, "array1[4].prop2" specifies the "prop2" property of index 4 of the "array1" array. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 | `Range` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**201** — Created
+
+**Type:** string(binary) — If the call is successful, the service will return the contents of the file.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## PUT `/untrustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
 
@@ -902,27 +1302,88 @@ Operations for Storage
 | `clientFileTime` | query | string(date-time) | True | Date/Time of the file on whatever client last uploaded the file. |
 | `displayName` | query | string | True | Name of the file that should be shown to the user. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 | `If-Match` | header | string | False |  |
 | `If-None-Match` | header | string | False |  |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**201** — Created
+
+**Type:** string(binary) — If the call is a multi-block request and it is successful, the service will return a continution token to pass with the next block.
+
+```json
+{ "continuationToken":"abcd1234-1111-2222-3333-abcd12345678-1" }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
+
+## DELETE `/untrustedplatform/users/xuid/{xuid}/scids/{scid}/data/{pathandfilenametype}`
+
+**Untrusted Platform Users Xuid Scids Data Path And File Name Type**
+
+**OperationId:** `deleteUntrustedPlatformUsersXuidScidsDataPathAndFileNameType`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `pathandfilenametype` | path | string | True | The pathandfilenametype parameter |
+| `xuid` | path | integer(int64) | True | The Xbox User ID (XUID) of the player who making the request. |
+| `scid` | path | string | True | the ID of the service config to look up. |
+| `pathAndFileName` | query | string | True | Path and file name for the item to be accessed. Valid characters for the path portion (up to and including the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). The path portion may be empty. Valid characters for the file name portion (everything after the final forward slash) include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), period (.), and hyphen (-). The file name may not be empty, end in a period or contain two consecutive periods. |
+| `type` | query | string | True | The format of the data. Possible values are binary or json. |
+| `x-xbl-contract-version` | header | string | True | API contract version. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `If-Match` | header | string | False |  |
+
+### Responses
+
+**200** — OK
+
+**201** — Created
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`
 
 ## GET `/untrustedplatform/users/xuid/{xuid}/scids/{scid}/data/{path}`
 
@@ -938,27 +1399,61 @@ Operations for Storage
 | `scid` | path | string | True | the ID of the service config to look up. |
 | `path` | path | string | True | The path to the data items to return. All matching directories and subdirectories get returned. Valid characters include uppercase letters (A-Z), lowercase letters (a-z), numbers (0-9), underscore (_), and forward slash (/). May be empty. Max length of 256. |
 | `skipItems` | query | integer | True | Return the items starting at N+1 in the collection, for example, skip N items. |
-| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. 
-             In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
-| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. 
-             The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
+| `continuationToken` | query | string | True | Return the items starting at the given continuation token. The continuationToken parameter takes precedence over skipItems if both are provided. In other words, the skipItems parameter is ignored if continuationToken parameter is present. |
+| `maxItems` | query | integer | True | Maximum number of items to return from the collection, which can be combined with skipItems and continuationToken to return a range of items. The service may provide a default value if maxItems is not present, and may return fewer than maxItems, even if the last page of results has not yet been returned. |
 | `x-xbl-contract-version` | header | string | True | API contract version. |
-| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. 
-          See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
+| `Authorization` | header | string | True | STS authentication token. STSTokenString is replaced by the token returned by the authentication request. See Authenticating and Authorizing Xbox LIVE Services Requests for additional information about retrieving an STS token and creating an authorization header. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 201 | Created |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `titlestorage.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**201** — Created
+
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `clientFileTime` | string(date-time) | No | [optional] Date and time of the last upload of the file. |
+| `displayName` | string | No | [optional] Name of the file that is shown to the user. |
+| `etag` | string | No | Tag for the file used in download and upload requests. |
+| `fileName` | string | No | Name of the file. |
+| `size` | integer | No | Size of the file in bytes. |
+| `smartBlobType` | string | No | [optional] Type of data. Possible values are: config, json, binary. |
+
+If the call is successful, the service will return an array of TitleBlob objects.
+
+```json
+{ "blobs": [ { "fileName":"foo\bar\blob.txt,binary", "clientFileTime":"2012-01-01T01:02:03.1234567Z", "displayName":"Friendly Name", "size":12, "etag":"0x8CEB3E4F8F3A5BF" }, { "fileName":"foo\bar\blob2.txt,binary", "displayName":"Blob 2", "size":4, "etag":"0x8CEB3FE57F1A142" }, { "fileName":"foo\jsonblob.txt,json", "size":15, "etag":"0x8CEB40152B4A6F8" } ], "pagingInfo": { "continuationToken":"54", } }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `titlestorage.xboxlive.com`

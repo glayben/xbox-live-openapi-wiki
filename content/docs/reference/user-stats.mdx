@@ -21,26 +21,28 @@ Operations for User Stats
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the  service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the authentication 
-token, and so on. Default value: 1. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the authentication token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userstats.xboxlive.com`
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**Domain:** `userstats.xboxlive.com`
 
 ## GET `/users/xuid/{xuid}/scids/{scid}/stats`
 
@@ -56,24 +58,26 @@ token, and so on. Default value: 1. |
 | `scid` | path | string | True | Identifier of the service configuration that contains the resource being accessed. |
 | `statNames` | query | string | True | A comma delimited list of user statistic names.For example, the following URI informs the service that four statistics are requested on behalf of the user id specified in the URI.https://userstats.xboxlive.com/users/xuid(&#123;xuid&#125;)/scids/&#123;scid&#125;/stats/wins,kills,kdratio,headshots?include=valuemetadata |
 | `include=valuemetadata` | query | string | True | Indicates that the response includes any value metadata associated with the uset stat values. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
 | `X-Xbl-Contract-Version` | header | string | True | Indicates which version of the API to use. This value must be set to "3" in order to include value metadata in the response. |
-| `X-RequestedServiceVersion` | header | string | False | Build name/number of the  service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the authentication 
-token, and so on. Default value: 1. |
+| `X-RequestedServiceVersion` | header | string | False | Build name/number of the service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the authentication token, and so on. Default value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 304 | Not Modified |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `userstats.xboxlive.com`
+**304** — Not Modified
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**Domain:** `userstats.xboxlive.com`

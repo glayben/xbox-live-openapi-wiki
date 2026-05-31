@@ -13,7 +13,13 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <RootProvider>
+        <RootProvider
+          search={{
+            options: {
+              type: "static",
+            },
+          }}
+        >
           <DocsLayout
             nav={{
               title: "Xbox Live REST API",

@@ -3,7 +3,7 @@ title: Game Clips
 description: Operations for Game Clips
 ---
 
-# 🎬 Game Clips
+# 🎮 Game Clips
 
 Operations for Game Clips
 
@@ -23,17 +23,15 @@ Operations for Game Clips
 |------|----|------|----------|-------------|
 | `scid` | path | string | True | The primary service configuration identifier of the public clips. |
 | `titleid` | query | string | True | The titleId of the public clips. Cannot be specified in the same URI as the SCID. If specified, will be used to look up the primary SCID. |
-| `?achievementId={achievementId}` | query | string | True | Additional sorting/filtering is not supported. |
-| `?greatestMomentId={greatestMomentId}` | query | string | True | Additional sorting/filtering is not supported. |
-| `?qualifier=created` | query | string | True | Required. |
+| `achievementId={achievementId}` | query | string | True | Additional sorting/filtering is not supported. |
+| `greatestMomentId={greatestMomentId}` | query | string | True | Additional sorting/filtering is not supported. |
+| `qualifier=created` | query | string | True | Required. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## POST `/users/me/scids/{scid}/clips`
 
@@ -56,51 +54,45 @@ Operations for Game Clips
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_InitialUploadRequest`](#json_initialuploadrequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `greatestMomentId` | string | No | The string ID for the text to use as the name for the clip. This is managed and localized in the config file for the title by the developer of the title. |
+| `userCaption` | string | No | Optional. Alternate user-entered name for game clip up to a maximum length of 250 characters. |
+| `sessionRef` | string | No | Optional. Game session reference during which the recording was done. |
+| `dateRecorded` | string(date-time) | No | The time the recording was started, in UTC. Marshalled as a string in ISO 8601 format (seeDate and Time Formatsfor more information). |
+| `durationInSeconds` | integer(int64) | No | The length of the clip in seconds. |
+| `expectedBlocks` | integer(int64) | No | Optional. Number of blocks into which file will be divided. Omit if file will be transmitted in a single request. |
+| `fileSize` | integer(int64) | No | File size in bytes of the video that will be uploaded. |
+| `type` | string | No | The type of clip, marshaled as a string value of the enumeration that is comma-delimited. |
+| `source` | string | No | Specifies how the clip was sourced, marshaled as a string value of the enumeration. |
+| `visibility` | string | No | Specifies the visibility of the game clip once it is published in the system. |
+| `titleData` | string | No | Optional. Property bag for console-specific properties associated with this clip. Stored and returned as-is. Console Platform can use this field to persist their own metadata about a clip. |
+| `systemProperties` | string | No | Optional. Property bag for console-specific properties associated with this clip. Stored and returned as is. Console Platform can use this field to persist their own metadata about a clip. |
+| `usersInSession` | array of string | No | Optional. A list of the users in the current session. |
+| `thumbnailSource` | string | No | Optional. The source of the thumbnail. |
+| `thumbnailOffsetMillseconds` | integer(int32) | No | Specifies the offset (in milliseconds) for offset generated thumbnails. Only specified whenthumbnailSourceis set to Offset. |
+| `savedByUser` | boolean | No | Optional. Sets the clip to be saved to the user's quota instead of FIFO storage. Defaults to false. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 503 | Not Acceptable |
+**200** — OK
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `errorCode` | integer(int32) | No | Code associated with the error (can be null). |
+| `errorMessage` | string | No | Additional details about the error. |
 
-## DELETE `/users/me/scids/{scid}/clips/{gameclipid}`
+The response can be an InitialUploadResponse object or a ServiceErrorResponse object in JSON format.
 
-**Users Me Scids Clips Game Clip Id**
+**400** — Bad Request
 
-**OperationId:** `deleteUsersMeScidsClipsGameClipId`
+**401** — Unauthorized
 
-### Parameters
+**403** — Forbidden
 
-| Name | In | Type | Required | Description |
-|------|----|------|----------|-------------|
-| `scid` | path | string | True | Service Config ID of the resource that is being accessed. Must match the SCID of the authenticated user. |
-| `gameclipid` | path | string | True | GameClip ID of the resource that is being accessed. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:Xauth=&lt;authtoken&gt; |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Examples: 1, vnext. |
-| `Content-Type` | header | string | True | MIME type of the response body. Example:application/json. |
-| `Accept` | header | string | True | Acceptable values of Content-Type. Example:application/json. |
-| `Cache-Control` | header | string | True | Polite request to specify caching behavior. |
-| `Accept-Encoding` | header | string | False | Acceptable compression encodings. Example values: gzip, deflate, identity. |
-| `ETag` | header | string | False | Used for cache optimization. Example value: "686897696a7c876b7e". |
+**503** — Not Acceptable
 
-### Responses
-
-| Status | Description |
-|--------|-------------|
-| 204 | OK |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 503 | Not Acceptable |
-
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## POST `/users/me/scids/{scid}/clips/{gameclipid}`
 
@@ -126,15 +118,55 @@ Schema: [`JSON_InitialUploadRequest`](#json_initialuploadrequest)
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `userCaption` | string | No | Changes the user entered non-localized string for the game clip. |
+| `visibility` | string | No | Changes the visibility of the game clip as it is published in the system. |
+| `titleData` | string | No | The title-specific property bag. Maximum size: 10 KB. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**Type:** string(binary) — Upon successful update of the metadata an HTTP status code of 200 will be returned. Otherwise a ServiceErrorResponse object in JSON format will be returned with an appropriate HTTP status code.
+
+**Domain:** `gameclipsmetadata.xboxlive.com`
+
+## DELETE `/users/me/scids/{scid}/clips/{gameclipid}`
+
+**Users Me Scids Clips Game Clip Id**
+
+**OperationId:** `deleteUsersMeScidsClipsGameClipId`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|------|----|------|----------|-------------|
+| `scid` | path | string | True | Service Config ID of the resource that is being accessed. Must match the SCID of the authenticated user. |
+| `gameclipid` | path | string | True | GameClip ID of the resource that is being accessed. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:Xauth=&lt;authtoken&gt; |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Examples: 1, vnext. |
+| `Content-Type` | header | string | True | MIME type of the response body. Example:application/json. |
+| `Accept` | header | string | True | Acceptable values of Content-Type. Example:application/json. |
+| `Cache-Control` | header | string | True | Polite request to specify caching behavior. |
+| `Accept-Encoding` | header | string | False | Acceptable compression encodings. Example values: gzip, deflate, identity. |
+| `ETag` | header | string | False | Used for cache optimization. Example value: "686897696a7c876b7e". |
+
+### Responses
+
+**204** — OK
+
+**Type:** string(binary) — The service will respond with an HTTP status code of 204 (No content) upon success. Trying to delete the same object or a non-existent object will return 404. In case of errors, a ServiceErrorResponse object will be returned.
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**503** — Not Acceptable
+
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## GET `/users/{ownerid}/clips`
 
@@ -157,11 +189,9 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | Success |
+**200** — Success
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## GET `/users/{ownerid}/scids/{scid}/clips/{gameclipid}`
 
@@ -187,20 +217,27 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 301 | Moved Permanently |
-| 307 | Temporary Redirect |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 410 | Gone |
+**200** — OK
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**301** — Moved Permanently
+
+**307** — Temporary Redirect
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**410** — Gone
+
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## GET `/{uri}`
 
@@ -223,20 +260,29 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 301 | Moved Permanently |
-| 307 | Temporary Redirect |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 410 | Gone |
+**200** — OK
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**Type:** string(binary) — If successful, the server will return the video clip, possibly truncated according to the Range request header. For a truncated clip, the response will be Partial Content (206). If the server returns the entire file, it will respond OK (200). On error, a GameClipsServiceErrorResponse object may be returned along with an appropriate HTTP status code (e.g., 416, Requested Range Not Satisfiable).
+
+**301** — Moved Permanently
+
+**307** — Temporary Redirect
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**410** — Gone
+
+**Domain:** `gameclipsmetadata.xboxlive.com`
 
 ## PUT `/{uri}`
 
@@ -261,17 +307,24 @@ Schema: [`JSON_UpdateMetadataRequest`](#json_updatemetadatarequest)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 301 | Moved Permanently |
-| 307 | Temporary Redirect |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 410 | Gone |
+**200** — OK
 
-**Description:** **Domain:** `gameclipsmetadata.xboxlive.com`
+**301** — Moved Permanently
+
+**307** — Temporary Redirect
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**410** — Gone
+
+**Domain:** `gameclipsmetadata.xboxlive.com`

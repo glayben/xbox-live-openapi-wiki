@@ -21,23 +21,21 @@ Operations for Privacy
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. 
-			   The possible values arexuid(&#123;xuid&#125;). Must be the authenticated user.
-			   Example value:xuid(2603643534573581).
-			   Maximum size: none. |
+| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. The possible values arexuid(&#123;xuid&#125;). Must be the authenticated user. Example value:xuid(2603643534573581). Maximum size: none. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value:Xauth=&lt;authtoken&gt;. Maximum size: none. |
 | `Accept` | header | string | True | Content-Types that are acceptable. Example value:application/json. Maximum size: none. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 403 | Forbidden |
-| 404 | Not Found |
+**200** — OK
 
-**Description:** **Domain:** `privacy.xboxlive.com`
+**400** — Bad Request
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**Domain:** `privacy.xboxlive.com`
 
 ## GET `/users/{ownerid}/people/mute`
 
@@ -49,27 +47,32 @@ Operations for Privacy
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. 
-			   The possible values are "me",xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). 
-			   Must be the authenticated user.
-			   Example values:xuid(2603643534573581),gt(SomeGamertag).
-			   Maximum size: none. |
+| `ownerid` | path | string | True | Required. Identifier of the user whose resource is being accessed. The possible values are "me",xuid(&#123;xuid&#125;), or gt(&#123;gamertag&#125;). Must be the authenticated user. Example values:xuid(2603643534573581),gt(SomeGamertag). Maximum size: none. |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value:Xauth=&lt;authtoken&gt;. Maximum size: none. |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, the claims in the authorization token, and so on. 
-				 Example values:1,vnext. Maximum size: none. |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the authorization token, and so on. Example values:1,vnext. Maximum size: none. |
 | `Accept` | header | string | True | Content-Types that are acceptable. Example value:application/json. Maximum size: none. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 403 | Forbidden |
-| 404 | Not Found |
+**200** — OK
 
-**Description:** **Domain:** `privacy.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `users` | array of string | No | See JSON example below. |
+
+See UserList .
+
+```json
+{ "users": [ { "xuid":"12345" }, { "xuid":"23456" } ] }
+```
+
+**400** — Bad Request
+
+**403** — Forbidden
+
+**404** — Not Found
+
+**Domain:** `privacy.xboxlive.com`
 
 ## GET `/users/{requestorid}/permission/validate`
 
@@ -81,28 +84,32 @@ Operations for Privacy
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `requestorid` | path | string | True | Required. Identifier of the user performing the action. 
-			   The possible values arexuid(&#123;xuid&#125;)andme. 
-			   This must be a logged-in user.
-			   Example value:xuid(0987654321). |
+| `requestorid` | path | string | True | Required. Identifier of the user performing the action. The possible values arexuid(&#123;xuid&#125;)andme. This must be a logged-in user. Example value:xuid(0987654321). |
 | `setting` | query | string | True | The PermissionId value to check against. Example value: "CommunicateUsingText". |
-| `target` | query | string | True | Identifier of the user on whom the action is to be performed. 
-			   The possible values arexuid(&#123;xuid&#125;). 
-               Example values:xuid(0987654321) |
+| `target` | query | string | True | Identifier of the user on whom the action is to be performed. The possible values arexuid(&#123;xuid&#125;). Example values:xuid(0987654321) |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:XBL3.0 x=&lt;userhash&gt;;&lt;token&gt; |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc.
-				 Example value: 1. |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Example value: 1. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | The request is invalid. |
-| 404 | The user specified in the URI does not exist. |
+**200** — OK
 
-**Description:** **Domain:** `privacy.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `IsAllowed` | boolean | No | Required. This member istrueif the requesting user is allowed to perform the requested action with the target user. |
+| `Results` | array of string | No | Optional. IfIsAllowedwas false and the check was denied by something related to the requester, indicates why the permission was denied. |
+
+See PermissionCheckResponse (JSON) .
+
+```json
+{ "isAllowed": false, "reasons": [ {"reason": "BlockedByRequestor"}, {"reason": "MissingPrivilege", "restrictedSetting": "VideoCommunications"} ] }
+```
+
+**400** — The request is invalid.
+
+**404** — The user specified in the URI does not exist.
+
+**Domain:** `privacy.xboxlive.com`
 
 ## POST `/users/{requestorid}/permission/validate`
 
@@ -114,28 +121,35 @@ Operations for Privacy
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `requestorid` | path | string | True | Required. Identifier of the user performing the action. 
-			   The possible values arexuid(&#123;xuid&#125;)andme. 
-			   This must be a logged-in user.
-			   Example value:xuid(0987654321). |
+| `requestorid` | path | string | True | Required. Identifier of the user performing the action. The possible values arexuid(&#123;xuid&#125;)andme. This must be a logged-in user. Example value:xuid(0987654321). |
 | `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example values:XBL3.0 x=&lt;userhash&gt;;&lt;token&gt; |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. 
-				 The request will only be routed to that service after verifying the validity of the header, 
-				 the claims in the auth token, etc.
-				 Example value: 1. |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, etc. Example value: 1. |
 
 ### Request Body
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_PermissionCheckBatchRequest`](#json_permissioncheckbatchrequest)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `Users` | array of string | No | Required. Array of targets to check permission against. Each entry in this array is either an Xbox User ID (XUID) or an anonymous off-network user for cross-network scenarios ("anonymousUser":"allUsers"). |
+| `Permissions` | array of string | No | Required. The permissions to check against each user. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | The request is invalid. |
-| 404 | The user specified in the URI does not exist. |
+**200** — OK
 
-**Description:** **Domain:** `privacy.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `Responses` | array of string | No | Required. APermissionCheckBatchUserResponse (JSON)object for each permission that was asked for in the original request, in the same order as in that request. |
+
+See PermissionCheckBatchResponse (JSON) .
+
+```json
+{ "responses": [ { "user": {"xuid":"12345"}, "permissions": [ { "isAllowed":true }, { "isAllowed":true } ] }, { "user": {"xuid":"54321"}, "permissions": [ { "isAllowed":false, "reasons": [ {"reason":"NotAllowed"} ] }, { "isAllowed":false, "reasons": [ {"reason":"PrivilegeRest", "restrictedSetting":"AllowProfileViewing"} ] } ] } ] }
+```
+
+**400** — The request is invalid.
+
+**404** — The user specified in the URI does not exist.
+
+**Domain:** `privacy.xboxlive.com`

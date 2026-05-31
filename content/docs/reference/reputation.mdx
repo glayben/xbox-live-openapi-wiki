@@ -19,15 +19,17 @@ Operations for Reputation
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 404 | Not Found |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**400** — Bad Request
 
-**Description:** **Domain:** `reputation.xboxlive.com`
+**401** — Unauthorized
+
+**404** — Not Found
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/me/resetreputation`
 
@@ -39,30 +41,46 @@ Operations for Reputation
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 101. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 101. |
 
 ### Request Body
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_ResetReputation`](#json_resetreputation)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `fairplayReputation` | string | No | The desired new base Fairplay Reputation score for the user (valid range 0 to 75). |
+| `commsReputation` | string | No | The desired new base Comms Reputation score for the user (valid range 0 to 75). |
+| `userContentReputation` | string | No | The desired new base UserContent Reputation score for the user (valid range 0 to 75). |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 404 | Not Found |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `reputation.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `code` | integer(int32) | No | The type of error. See the table below for possible values. |
+| `source` | string | No | The name of the service that raised the error. For example, a value ofReputationFDindicates that the error was in the reputation service. |
+| `description` | string | No | A description of the error. |
+
+On success, the response body is empty. On failure, a ServiceError (JSON) document is returned.
+
+```json
+{ "code": 4000, "source": "ReputationFD", "description": "No targetXuid field was supplied in the request" }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**404** — Not Found
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/deleteuserdata`
 
@@ -78,16 +96,27 @@ Schema: [`JSON_ResetReputation`](#json_resetreputation)
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 404 | Not Found |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `reputation.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `code` | integer(int32) | No | The type of error. See the table below for possible values. |
+| `source` | string | No | The name of the service that raised the error. For example, a value ofReputationFDindicates that the error was in the reputation service. |
+| `description` | string | No | A description of the error. |
+
+None on success; otherwise, a ServiceError (JSON) document.
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**404** — Not Found
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/feedback`
 
@@ -100,30 +129,44 @@ Schema: [`JSON_ResetReputation`](#json_resetreputation)
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `xuid` | path | string | True | Xbox User ID (XUID) of the user being reported. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 101. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 101. |
 
 ### Request Body
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_Feedback`](#json_feedback)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `sessionRef` | object | No | An object describing the MPSD session this feedback relates to, or null. |
+| `feedbackType` | string | No | The type of feedback. Possible values are defined in theMicrosoft.Xbox.Services.Social.ReputationFeedbackType. |
+| `textReason` | string | No | User-supplied text that the sender added to explain the reason the feedback was submitted. |
+| `voiceReasonId` | string | No | The ID of a user-supplied voice file from Kinect that the sender added to explain the reason the feedback was submitted (Base-64). |
+| `evidenceId` | string | No | The ID of a resource that can be used as evidence of the feedback being submitted, for example, a video file recorded during game play. |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 204 | No Content |
-| 401 | Unauthorized |
-| 404 | Not Found |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
-| 409 | Conflict |
+**204** — No Content
 
-**Description:** **Domain:** `reputation.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `code` | integer(int32) | No | The type of error. See the table below for possible values. |
+| `source` | string | No | The name of the service that raised the error. For example, a value ofReputationFDindicates that the error was in the reputation service. |
+| `description` | string | No | A description of the error. |
+
+If the call is successful, no objects are returned from this response. Otherwise, the service returns a ServiceError object.
+
+**401** — Unauthorized
+
+**404** — Not Found
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**409** — Conflict
+
+**Domain:** `reputation.xboxlive.com`
 
 ## POST `/users/xuid/{xuid}/resetreputation`
 
@@ -136,27 +179,43 @@ Schema: [`JSON_Feedback`](#json_feedback)
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
 | `xuid` | path | string | True | The Xbox User ID (XUID) of the specified user. |
-| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. 
-Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
-| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The 
-request will only be routed to that service after verifying the validity of the header, the claims in the auth 
-token, and so on. Default value: 101. |
+| `Authorization` | header | string | True | Authentication credentials for HTTP authentication. Example value: "XBL3.0 x=&lt;userhash&gt;;&lt;token&gt;". |
+| `X-RequestedServiceVersion` | header | string | True | Build name/number of the Xbox LIVE service to which this request should be directed. The request will only be routed to that service after verifying the validity of the header, the claims in the auth token, and so on. Default value: 101. |
 
 ### Request Body
 
 **Content-Type:** `application/json`
 
-Schema: [`JSON_ResetReputation`](#json_resetreputation)
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `fairplayReputation` | string | No | The desired new base Fairplay Reputation score for the user (valid range 0 to 75). |
+| `commsReputation` | string | No | The desired new base Comms Reputation score for the user (valid range 0 to 75). |
+| `userContentReputation` | string | No | The desired new base UserContent Reputation score for the user (valid range 0 to 75). |
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 404 | Not Found |
-| 500 | Internal Server Error |
-| 503 | Service Unavailable |
+**200** — OK
 
-**Description:** **Domain:** `reputation.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `code` | integer(int32) | No | The type of error. See the table below for possible values. |
+| `source` | string | No | The name of the service that raised the error. For example, a value ofReputationFDindicates that the error was in the reputation service. |
+| `description` | string | No | A description of the error. |
+
+On success, the response body is empty. On failure, a ServiceError (JSON) document is returned.
+
+```json
+{ "code": 4000, "source": "ReputationFD", "description": "No targetXuid field was supplied in the request" }
+```
+
+**400** — Bad Request
+
+**401** — Unauthorized
+
+**404** — Not Found
+
+**500** — Internal Server Error
+
+**503** — Service Unavailable
+
+**Domain:** `reputation.xboxlive.com`

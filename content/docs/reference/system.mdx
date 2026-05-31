@@ -7,7 +7,7 @@ description: Operations for System
 
 Operations for System
 
-**Total:** 1 endpoint
+**Total:** 1 endpoints
 
 **Domain:** `client-strings.xboxlive.com`
 
@@ -26,12 +26,21 @@ Operations for System
 
 ### Responses
 
-| Status | Description |
-|--------|-------------|
-| 200 | OK |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 406 | Not Acceptable |
-| 408 | Request Timeout |
+**200** — OK
 
-**Description:** **Domain:** `client-strings.xboxlive.com`
+| Property | Type | Required | Description |
+|----------|------|----------|-------------|
+| `resultCode` | integer(int64) | No | Required. HResult code corresponding to submitted string. |
+| `offendingString` | string | No | Required. String value that caused a string to be rejected. |
+
+Returns an array of VerifyStringResult (JSON) , of the same size as the request array.
+
+**401** — Unauthorized
+
+**403** — Forbidden
+
+**406** — Not Acceptable
+
+**408** — Request Timeout
+
+**Domain:** `client-strings.xboxlive.com`
